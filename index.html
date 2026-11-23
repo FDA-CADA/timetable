@@ -337,6 +337,48 @@ td .code.cls{display:inline-block;font-weight:700;color:var(--blue);margin-botto
 
 footer{margin-top:24px;font-size:12px;color:var(--ink-soft);border-top:1px solid var(--line-strong);padding-top:14px;}
 
+
+/* ---------- Main nav (Thời khóa biểu / Lịch thi) ---------- */
+.main-nav{display:flex;margin-bottom:16px;border-bottom:2px solid var(--line-strong);}
+.main-nav button{
+  border:none;background:transparent;cursor:pointer;
+  padding:12px 22px;min-height:46px;font-size:15px;font-weight:600;color:var(--ink-soft);
+  border-bottom:4px solid transparent;margin-bottom:-2px;
+}
+.main-nav button:hover{color:var(--blue);background:var(--blue-tint-2);}
+.main-nav button.active{color:var(--blue);border-bottom-color:var(--blue);}
+
+/* ---------- Exam view ---------- */
+.ex-day{border-top:1px solid var(--line);}
+.ex-day:first-child{border-top:none;}
+.ex-day-head{
+  display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;
+  background:var(--blue-tint);color:var(--blue-deep);padding:9px 16px;font-weight:700;font-size:14px;
+}
+.ex-day-head .n{font-weight:500;font-size:12px;color:var(--ink-soft);}
+.ex-day.today .ex-day-head{background:var(--blue);color:#fff;}
+.ex-day.today .ex-day-head .n{color:rgba(255,255,255,.85);}
+.ex-day.past{opacity:.55;}
+.ex-row{
+  display:grid;grid-template-columns:64px 1fr 190px;gap:12px;align-items:start;
+  padding:11px 16px;border-top:1px solid var(--line);
+}
+.ex-row:first-of-type{border-top:none;}
+.ex-ca{border-left:4px solid var(--blue);padding-left:8px;font-weight:700;font-size:13px;line-height:1.3;}
+.ex-ca span{display:block;font-weight:500;font-size:11px;color:var(--ink-soft);}
+.ex-ten{font-weight:600;font-size:14px;}
+.ex-sub{font-size:12px;color:var(--ink-soft);margin-top:2px;}
+.ex-sub .lop{color:var(--blue);font-weight:700;}
+.ex-room{font-size:13px;}
+.ex-room b{display:block;font-weight:600;}
+.ex-room span{font-size:12px;color:var(--ink-soft);}
+.ex-note{font-size:12.5px;color:var(--ink-soft);margin-bottom:12px;}
+@media (max-width:640px){
+  .main-nav button{flex:1;padding:12px 8px;}
+  .ex-row{grid-template-columns:56px 1fr;}
+  .ex-room{grid-column:2;}
+}
+
 @media (max-width:640px){
   body{font-size:14px;}
   .brandbar .inner{padding:8px 12px;}
@@ -374,6 +416,12 @@ footer{margin-top:24px;font-size:12px;color:var(--ink-soft);border-top:1px solid
 
 <div class="wrap">
 
+  <div class="main-nav" role="tablist" aria-label="Chọn nội dung">
+    <button id="navTT" class="active" role="tab">Thời khóa biểu</button>
+    <button id="navExam" role="tab">Lịch thi</button>
+  </div>
+
+<div id="viewTT">
   <div class="controls">
     <div class="controls-row">
       <div class="view-toggle" role="group" aria-label="Chế độ xem">
@@ -441,7 +489,24 @@ footer{margin-top:24px;font-size:12px;color:var(--ink-soft);border-top:1px solid
     </div>
   </div>
 
-  <footer>Dữ liệu tổng hợp từ K66.xlsx, K67.xlsx, K68.xlsx. Các học phần "ghép lớp" được hiển thị ở mọi lớp chuyên ngành cùng học. Thời gian bắt đầu là ngày dự kiến, định dạng ngày/tháng/năm.</footer>
+</div><!-- /viewTT -->
+
+<div id="viewExam" style="display:none">
+  <div class="controls">
+    <div class="khoa-tabs" id="exKhoaTabs" role="tablist" style="padding:0 8px"></div>
+    <div class="block" id="exPickerWrap"><div class="picker" id="exPicker"></div></div>
+  </div>
+  <div class="tt-card">
+    <div class="tt-head">
+      <h3 id="exTitle"></h3>
+      <span class="meta" id="exMeta"></span>
+    </div>
+    <div id="exBody"></div>
+  </div>
+  <div class="ex-note">Sinh viên kiểm tra kỹ ngày thi, ca thi và phòng thi; đến phòng thi trước giờ thi theo quy định của Nhà trường. Lịch có thể được điều chỉnh — vui lòng theo dõi thông báo mới nhất của Khoa/Phòng Quản lý đào tạo.</div>
+</div>
+
+  <footer>Dữ liệu tổng hợp từ K66.xlsx, K67.xlsx, K68.xlsx; lịch thi từ FDA_Lịch Thi_Kỳ Thu 2026.xlsx. Các học phần "ghép lớp" được hiển thị ở mọi lớp chuyên ngành cùng học. Thời gian bắt đầu là ngày dự kiến, định dạng ngày/tháng/năm.</footer>
 </div>
 
 <script>
@@ -899,8 +964,172 @@ document.getElementById('btnByGV').addEventListener('click',()=>{
   setMode('gv');
 });
 
+/* ---------------- Lịch thi ---------------- */
+const EXAMS = [
+  {"khoa":"66","lops":["DS66A"],"ten":"Các kỹ thuật và công cụ phân tích kinh doanh","ma":"EP15.TOKT11103(126)_01","tin":3,"siso":33,"ngay":"04/12/2026","ca":"3","phong":"A2-507","ht":"Thi viết","dv":"Khoa học dữ liệu và Trí tuệ nhân tạo"},
+  {"khoa":"66","lops":["DS66B"],"ten":"Các kỹ thuật và công cụ phân tích kinh doanh","ma":"EP15.TOKT11103(126)_02","tin":3,"siso":39,"ngay":"04/12/2026","ca":"3","phong":"A2-312","ht":"Thi viết","dv":"Khoa học dữ liệu và Trí tuệ nhân tạo"},
+  {"khoa":"66","lops":["DS66A"],"ten":"Cơ sở dữ liệu nâng cao","ma":"EP15.TOKT11107(126)_01","tin":3,"siso":43,"ngay":"02/12/2026","ca":"3","phong":"A2-404 + A2-405","ht":"Thi viết","dv":"Khoa học dữ liệu và Trí tuệ nhân tạo"},
+  {"khoa":"66","lops":["DS66B"],"ten":"Cơ sở dữ liệu nâng cao","ma":"EP15.TOKT11107(126)_02","tin":3,"siso":43,"ngay":"02/12/2026","ca":"3","phong":"A2-406 + A2-407","ht":"Thi viết","dv":"Khoa học dữ liệu và Trí tuệ nhân tạo"},
+  {"khoa":"66","lops":["DS66A"],"ten":"Công nghệ Blockchain","ma":"EP15.TOKT11134(126)_01","tin":3,"siso":33,"ngay":"16/12/2026","ca":"4","phong":"A2-513","ht":"Thi viết","dv":"Khoa học dữ liệu và Trí tuệ nhân tạo"},
+  {"khoa":"66","lops":["DS66B"],"ten":"Công nghệ Blockchain","ma":"EP15.TOKT11134(126)_02","tin":3,"siso":39,"ngay":"16/12/2026","ca":"4","phong":"A2-411","ht":"Thi viết","dv":"Khoa học dữ liệu và Trí tuệ nhân tạo"},
+  {"khoa":"66","lops":["DS66A"],"ten":"Học thống kê","ma":"EP15.TOKT11113(126)_01","tin":3,"siso":43,"ngay":"16/12/2026","ca":"3","phong":"A2-411","ht":"Thi viết","dv":"Khoa học dữ liệu và Trí tuệ nhân tạo"},
+  {"khoa":"66","lops":["DS66B"],"ten":"Học thống kê","ma":"EP15.TOKT11113(126)_02","tin":3,"siso":43,"ngay":"16/12/2026","ca":"3","phong":"A2-513","ht":"Thi viết","dv":"Khoa học dữ liệu và Trí tuệ nhân tạo"},
+  {"khoa":"66","lops":["DS66A","DS66B"],"ten":"Lập trình hướng đối tượng với Java","ma":"EP15.TOKT11117(126)_01","tin":3,"siso":27,"ngay":"08/12/2026","ca":"3","phong":"B-103","ht":null,"dv":"Khoa học dữ liệu và Trí tuệ nhân tạo"},
+  {"khoa":"66","lops":["DS66A","DS66B"],"ten":"Quản trị rủi ro tài chính","ma":"EP15.NHTC1123(126)_01","tin":3,"siso":34,"ngay":"04/12/2026","ca":"4","phong":"A2-507","ht":"Thi viết","dv":"Viện Ngân hàng Tài chính"},
+  {"khoa":"66","lops":["DS66A","DS66B"],"ten":"Quản trị tác nghiệp thương mại điện tử","ma":"EP15.TMQT1145(126)_01","tin":3,"siso":50,"ngay":"04/12/2026","ca":"4","phong":"A2-405 + A2-407","ht":"Thi viết","dv":"Viện TM & KTQT"},
+  {"khoa":"66","lops":["DS66A","DS66B"],"ten":"Tài chính doanh nghiệp","ma":"EP15.NHTC1120(126)_01","tin":3,"siso":34,"ngay":"08/12/2026","ca":"4","phong":"B-106","ht":"Thi viết","dv":"Viện Ngân hàng Tài chính"},
+  {"khoa":"66","lops":["DS66A","DS66B"],"ten":"Thanh toán trong Thương mại điện tử","ma":"EP15.TMQT1154(126)_01","tin":3,"siso":50,"ngay":"30/11/2026","ca":"3","phong":"A2-204 + A2-209","ht":"Thi viết","dv":"Viện TM & KTQT"},
+  {"khoa":"66","lops":["DS66A","DS66B"],"ten":"Thiết kế và Lập trình Web","ma":"EP15.CNTT1164(126)_01","tin":3,"siso":27,"ngay":"14/12/2026","ca":"3","phong":"A2-209","ht":"Thi viết","dv":"Khoa học dữ liệu và Trí tuệ nhân tạo"},
+  {"khoa":"66","lops":["AI66A"],"ten":"Các kỹ thuật và công cụ phân tích kinh doanh","ma":"EP16.TOKT11103(126)_01","tin":3,"siso":41,"ngay":"04/12/2026","ca":"3","phong":"A2-103","ht":"Thi viết","dv":"Khoa học dữ liệu và Trí tuệ nhân tạo"},
+  {"khoa":"66","lops":["AI66B"],"ten":"Các kỹ thuật và công cụ phân tích kinh doanh","ma":"EP16.TOKT11103(126)_02","tin":3,"siso":39,"ngay":"04/12/2026","ca":"3","phong":"A2-109","ht":"Thi viết","dv":"Khoa học dữ liệu và Trí tuệ nhân tạo"},
+  {"khoa":"66","lops":["AI66A"],"ten":"Chủ nghĩa xã hội khoa học","ma":"LLNL1107(126)_19","tin":2,"siso":41,"ngay":"02/12/2026","ca":"3","phong":"A2-412","ht":"Thi viết","dv":"Khoa LLCT"},
+  {"khoa":"66","lops":["AI66B"],"ten":"Chủ nghĩa xã hội khoa học","ma":"LLNL1107(126)_20","tin":2,"siso":39,"ngay":"02/12/2026","ca":"3","phong":"A2-109","ht":"Thi viết","dv":"Khoa LLCT"},
+  {"khoa":"66","lops":["AI66A"],"ten":"Kỹ nghệ phần mềm","ma":"EP16.TIHT1104(126)_01","tin":3,"siso":41,"ngay":"02/12/2026","ca":"4","phong":"A2-304 + A2-305","ht":"Thi viết","dv":"Khoa học dữ liệu và Trí tuệ nhân tạo"},
+  {"khoa":"66","lops":["AI66B"],"ten":"Kỹ nghệ phần mềm","ma":"EP16.TIHT1104(126)_02","tin":3,"siso":39,"ngay":"02/12/2026","ca":"4","phong":"A2-109","ht":"Thi viết","dv":"Khoa học dữ liệu và Trí tuệ nhân tạo"},
+  {"khoa":"66","lops":["AI66A"],"ten":"Mạng nơ-ron học sâu","ma":"EP16.TOKT11118(126)_01","tin":3,"siso":41,"ngay":"08/12/2026","ca":"3","phong":"A2-412","ht":"Thi viết","dv":"Khoa học dữ liệu và Trí tuệ nhân tạo"},
+  {"khoa":"66","lops":["AI66B"],"ten":"Mạng nơ-ron học sâu","ma":"EP16.TOKT11118(126)_02","tin":3,"siso":39,"ngay":"08/12/2026","ca":"3","phong":"A2-401","ht":"Thi viết","dv":"Khoa học dữ liệu và Trí tuệ nhân tạo"},
+  {"khoa":"66","lops":["AI66A","AI66B"],"ten":"Quản lý dự án Công nghệ thông tin","ma":"EP16.CNTT1159(126)_01","tin":3,"siso":25,"ngay":"30/11/2026","ca":"4","phong":"A2-703","ht":"Thi viết","dv":"Khoa học dữ liệu và Trí tuệ nhân tạo"},
+  {"khoa":"66","lops":["AI66A"],"ten":"Thiết kế và Lập trình Web","ma":"EP16.CNTT1164(126)_01","tin":3,"siso":41,"ngay":"14/12/2026","ca":"3","phong":"A2-303 + A2-305","ht":"Thi viết","dv":"Khoa học dữ liệu và Trí tuệ nhân tạo"},
+  {"khoa":"66","lops":["AI66B"],"ten":"Thiết kế và Lập trình Web","ma":"EP16.CNTT116(126)_02","tin":3,"siso":39,"ngay":"14/12/2026","ca":"3","phong":"A2-110","ht":"Thi viết","dv":"Khoa học dữ liệu và Trí tuệ nhân tạo"},
+  {"khoa":"66","lops":["AI66A"],"ten":"Trực quan hóa dữ liệu","ma":"EP16.TOKT11130(126)_01","tin":3,"siso":41,"ngay":"10/12/2026","ca":"3–4","phong":"A2-302","ht":"Báo cáo bài tập lớn","dv":"Khoa học dữ liệu và Trí tuệ nhân tạo"},
+  {"khoa":"66","lops":["AI66B"],"ten":"Trực quan hóa dữ liệu","ma":"EP16.TOKT11130(126)_02","tin":3,"siso":39,"ngay":"10/12/2026","ca":"3–4","phong":"A2-303 + A2-305","ht":"Báo cáo bài tập lớn","dv":"Khoa học dữ liệu và Trí tuệ nhân tạo"},
+  {"khoa":"67","lops":["AI67A"],"ten":"Cấu trúc dữ liệu và giải thuật với Python","ma":"EP16.TOKT11105(126)_01","tin":3,"siso":32,"ngay":"11/12/2026","ca":"3","phong":"A2-511","ht":"Thi viết","dv":"Khoa học dữ liệu và Trí tuệ nhân tạo"},
+  {"khoa":"67","lops":["AI67B"],"ten":"Cấu trúc dữ liệu và giải thuật với Python","ma":"EP16.TOKT11105(126)_02","tin":3,"siso":32,"ngay":"11/12/2026","ca":"3","phong":"A2-109","ht":"Thi viết","dv":"Khoa học dữ liệu và Trí tuệ nhân tạo"},
+  {"khoa":"67","lops":["AI67C"],"ten":"Cấu trúc dữ liệu và giải thuật với Python","ma":"EP16.TOKT11105(126)_03","tin":3,"siso":28,"ngay":"11/12/2026","ca":"3","phong":"A2-510","ht":"Thi viết","dv":"Khoa học dữ liệu và Trí tuệ nhân tạo"},
+  {"khoa":"67","lops":["DS67A"],"ten":"Cấu trúc dữ liệu và thuật toán với Python","ma":"EP15.TOKT11105(126)_01","tin":3,"siso":36,"ngay":"11/12/2026","ca":"3","phong":"B-105","ht":"Thi viết","dv":"Khoa học dữ liệu và Trí tuệ nhân tạo"},
+  {"khoa":"67","lops":["DS67B"],"ten":"Cấu trúc dữ liệu và thuật toán với Python","ma":"EP15.TOKT11105(126)_02","tin":3,"siso":36,"ngay":"11/12/2026","ca":"3","phong":"B-104","ht":"Thi viết","dv":"Khoa học dữ liệu và Trí tuệ nhân tạo"},
+  {"khoa":"67","lops":["DS67C"],"ten":"Cấu trúc dữ liệu và thuật toán với Python","ma":"EP15.TOKT11105(126)_03","tin":3,"siso":32,"ngay":"11/12/2026","ca":"3","phong":"B-106","ht":"Thi viết","dv":"Khoa học dữ liệu và Trí tuệ nhân tạo"},
+  {"khoa":"67","lops":["DS67A"],"ten":"Công nghệ mạng và truyền thông","ma":"EP15.TOKT11106(126)_01","tin":3,"siso":36,"ngay":"09/12/2026","ca":"3","phong":"A2-412","ht":"Thi viết","dv":"Khoa học dữ liệu và Trí tuệ nhân tạo"},
+  {"khoa":"67","lops":["DS67B"],"ten":"Công nghệ mạng và truyền thông","ma":"EP15.TOKT11106(126)_02","tin":3,"siso":36,"ngay":"09/12/2026","ca":"3","phong":"A2-201","ht":"Thi viết","dv":"Khoa học dữ liệu và Trí tuệ nhân tạo"},
+  {"khoa":"67","lops":["DS67C"],"ten":"Công nghệ mạng và truyền thông","ma":"EP15.TOKT11106(126)_03","tin":3,"siso":32,"ngay":"09/12/2026","ca":"3","phong":"A2-410","ht":"Thi viết","dv":"Khoa học dữ liệu và Trí tuệ nhân tạo"},
+  {"khoa":"67","lops":["DS67A"],"ten":"Kinh tế vĩ mô 1","ma":"EP15.KHMA1101(126)_01","tin":3,"siso":36,"ngay":"07/12/2026","ca":"3","phong":"C-107","ht":"Thi viết","dv":"Khoa Kinh tế học"},
+  {"khoa":"67","lops":["AI67A"],"ten":"Kinh tế vĩ mô 1","ma":"EP16.KHMI1101(126)_01","tin":3,"siso":32,"ngay":"07/12/2026","ca":"3","phong":"C-105 + C-106","ht":"Thi viết","dv":"Khoa Kinh tế học"},
+  {"khoa":"67","lops":["DS67B"],"ten":"Kinh tế vĩ mô 1","ma":"EP15.KHMA1101(126)_02","tin":3,"siso":36,"ngay":"07/12/2026","ca":"3","phong":"C-104","ht":"Thi viết","dv":"Khoa Kinh tế học"},
+  {"khoa":"67","lops":["AI67B"],"ten":"Kinh tế vĩ mô 1","ma":"EP16.KHMI1101(126)_02","tin":3,"siso":32,"ngay":"07/12/2026","ca":"3","phong":"B-105","ht":"Thi viết","dv":"Khoa Kinh tế học"},
+  {"khoa":"67","lops":["DS67C"],"ten":"Kinh tế vĩ mô 1","ma":"EP15.KHMA1101(126)_03","tin":3,"siso":32,"ngay":"07/12/2026","ca":"3","phong":"B-104","ht":"Thi viết","dv":"Khoa Kinh tế học"},
+  {"khoa":"67","lops":["AI67C"],"ten":"Kinh tế vĩ mô 1","ma":"EP16.KHMI1101(126)_03","tin":3,"siso":28,"ngay":"07/12/2026","ca":"3","phong":"B-103","ht":"Thi viết","dv":"Khoa Kinh tế học"},
+  {"khoa":"67","lops":["DS67A","DS67B","DS67C"],"ten":"Ngân hàng thương mại","ma":"EP15.NHTM1121(126)_01","tin":3,"siso":25,"ngay":"07/12/2026","ca":"4","phong":"C-101","ht":"Thi viết","dv":"Viện Ngân hàng Tài chính"},
+  {"khoa":"67","lops":["DS67A","DS67B","DS67C"],"ten":"Nguyên lý kế toán","ma":"EP15.KTKE1101(126)_01","tin":3,"siso":37,"ngay":"07/12/2026","ca":"4","phong":"C-107","ht":"Thi viết","dv":"Viện Kế toán Kiểm toán"},
+  {"khoa":"67","lops":["DS67A","DS67B","DS67C"],"ten":"Nguyên lý kế toán","ma":"EP15.KTKE1101(126)_02","tin":3,"siso":36,"ngay":"07/12/2026","ca":"4","phong":"C-105 + C-106","ht":"Thi viết","dv":"Viện Kế toán Kiểm toán"},
+  {"khoa":"67","lops":["AI67A"],"ten":"Nhập môn cơ sở dữ liệu","ma":"EP16.TOKT11120(126)_01","tin":3,"siso":32,"ngay":"09/12/2026","ca":"4","phong":"B-105","ht":"Thi viết","dv":"Khoa học dữ liệu và Trí tuệ nhân tạo"},
+  {"khoa":"67","lops":["AI67B"],"ten":"Nhập môn cơ sở dữ liệu","ma":"EP16.TOKT11120(126)_02","tin":3,"siso":32,"ngay":"09/12/2026","ca":"4","phong":"B-106","ht":"Thi viết","dv":"Khoa học dữ liệu và Trí tuệ nhân tạo"},
+  {"khoa":"67","lops":["AI67C"],"ten":"Nhập môn cơ sở dữ liệu","ma":"EP16.TOKT11120(126)_03","tin":3,"siso":28,"ngay":"09/12/2026","ca":"4","phong":"B-103","ht":"Thi viết","dv":"Khoa học dữ liệu và Trí tuệ nhân tạo"},
+  {"khoa":"67","lops":["AI67A"],"ten":"Nhập môn Trí tuệ nhân tạo","ma":"EP16.TOKT11121(126)_01","tin":3,"siso":32,"ngay":"09/12/2026","ca":"3","phong":"B-105","ht":"Thi viết","dv":"Khoa học dữ liệu và Trí tuệ nhân tạo"},
+  {"khoa":"67","lops":["AI67B"],"ten":"Nhập môn Trí tuệ nhân tạo","ma":"EP16.TOKT11121(126)_02","tin":3,"siso":32,"ngay":"09/12/2026","ca":"3","phong":"B-106","ht":"Thi viết","dv":"Khoa học dữ liệu và Trí tuệ nhân tạo"},
+  {"khoa":"67","lops":["AI67C"],"ten":"Nhập môn Trí tuệ nhân tạo","ma":"EP16.TOKT11121(126)_03","tin":3,"siso":28,"ngay":"09/12/2026","ca":"3","phong":"B-103","ht":"Thi viết","dv":"Khoa học dữ liệu và Trí tuệ nhân tạo"},
+  {"khoa":"67","lops":["DS67A"],"ten":"Phân tích dữ liệu với Python","ma":"EP15.TOKT11123(126)_01","tin":3,"siso":36,"ngay":"11/12/2026","ca":"4","phong":"A2-412","ht":"Thi viết","dv":"Khoa học dữ liệu và Trí tuệ nhân tạo"},
+  {"khoa":"67","lops":["AI67A"],"ten":"Phân tích dữ liệu với Python","ma":"EP16.TOKT11123(126)_01","tin":3,"siso":32,"ngay":"11/12/2026","ca":"4","phong":"A2-401","ht":"Thi viết","dv":"Khoa học dữ liệu và Trí tuệ nhân tạo"},
+  {"khoa":"67","lops":["DS67B"],"ten":"Phân tích dữ liệu với Python","ma":"EP15.TOKT11123(126)_02","tin":3,"siso":36,"ngay":"11/12/2026","ca":"4","phong":"A2-510","ht":"Thi viết","dv":"Khoa học dữ liệu và Trí tuệ nhân tạo"},
+  {"khoa":"67","lops":["AI67B"],"ten":"Phân tích dữ liệu với Python","ma":"EP16.TOKT11123(126)_02","tin":3,"siso":32,"ngay":"11/12/2026","ca":"4","phong":"B-105","ht":"Thi viết","dv":"Khoa học dữ liệu và Trí tuệ nhân tạo"},
+  {"khoa":"67","lops":["DS67C"],"ten":"Phân tích dữ liệu với Python","ma":"EP15.TOKT11123(126)_03","tin":3,"siso":32,"ngay":"11/12/2026","ca":"4","phong":"B-104","ht":"Thi viết","dv":"Khoa học dữ liệu và Trí tuệ nhân tạo"},
+  {"khoa":"67","lops":["AI67C"],"ten":"Phân tích dữ liệu với Python","ma":"EP16.TOKT11123(126)_03","tin":3,"siso":28,"ngay":"11/12/2026","ca":"4","phong":"B-106","ht":"Thi viết","dv":"Khoa học dữ liệu và Trí tuệ nhân tạo"},
+  {"khoa":"67","lops":["AI67A"],"ten":"Pháp luật đại cương","ma":"EP16.LUCS1129(126)_01","tin":3,"siso":32,"ngay":"07/12/2026","ca":"4","phong":"B-105","ht":"Thi viết","dv":"Khoa Luật"},
+  {"khoa":"67","lops":["AI67B"],"ten":"Pháp luật đại cương","ma":"EP16.LUCS1129(126)_02","tin":3,"siso":32,"ngay":"07/12/2026","ca":"4","phong":"B-106","ht":"Thi viết","dv":"Khoa Luật"},
+  {"khoa":"67","lops":["AI67C"],"ten":"Pháp luật đại cương","ma":"EP16.LUCS1129(126)_03","tin":3,"siso":28,"ngay":"07/12/2026","ca":"4","phong":"B-101","ht":"Thi viết","dv":"Khoa Luật"},
+  {"khoa":"67","lops":["DS67A"],"ten":"Thống kê toán","ma":"EP15.TOKT1110(126)_01","tin":3,"siso":36,"ngay":"09/12/2026","ca":"4","phong":"B-204","ht":"Thi viết","dv":"Khoa học dữ liệu và Trí tuệ nhân tạo"},
+  {"khoa":"67","lops":["DS67B"],"ten":"Thống kê toán","ma":"EP15.TOKT1110(126)_02","tin":3,"siso":36,"ngay":"09/12/2026","ca":"4","phong":"B-205","ht":"Thi viết","dv":"Khoa học dữ liệu và Trí tuệ nhân tạo"},
+  {"khoa":"67","lops":["DS67C"],"ten":"Thống kê toán","ma":"EP15.TOKT1110(126)_03","tin":3,"siso":32,"ngay":"09/12/2026","ca":"4","phong":"B-203","ht":"Thi viết","dv":"Khoa học dữ liệu và Trí tuệ nhân tạo"}
+];
+
+const WEEKDAY = ['Chủ nhật','Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7'];
+let view = 'tt';
+let exKhoa = '66';
+let exClass = 'ALL';
+function parseVN(d){ const [dd,mm,yy]=d.split('/').map(Number); return new Date(yy,mm-1,dd); }
+function dayKey(d){ const [dd,mm,yy]=d.split('/'); return yy+mm+dd; }
+function examsOf(khoa, cls){
+  return EXAMS.filter(e=> e.khoa===khoa && (cls==='ALL' || e.lops.includes(cls)))
+    .sort((a,b)=> dayKey(a.ngay).localeCompare(dayKey(b.ngay)) || a.ca.localeCompare(b.ca) || a.ten.localeCompare(b.ten,'vi'));
+}
+function renderExam(){
+  // khoa tabs
+  const tabs = document.getElementById('exKhoaTabs');
+  tabs.innerHTML = KHOA_LIST.map(k=>
+    `<button class="khoa-tab ${k.key===exKhoa?'active':''}" role="tab" data-khoa="${k.key}">${k.label} <span class="yr">${k.year}</span></button>`).join('');
+  tabs.querySelectorAll('.khoa-tab').forEach(t=> t.onclick=()=>{ exKhoa=t.dataset.khoa; exClass='ALL'; renderExam(); });
+
+  // class pills
+  const pk = document.getElementById('exPicker');
+  const classes = classesOfKhoa(exKhoa);
+  pk.innerHTML = `<div class="picker-group" style="flex-basis:100%"><div class="pills">` +
+    [['ALL','Tất cả lớp','Cả khóa '+exKhoa]].concat(classes.map(c=>[c,c,CLASS_INFO[c].ten])).map(([code,l,n])=>
+      `<button class="pill ${code===exClass?'active':''}" data-code="${code}" style="--c:${code==='ALL'?'var(--blue-deep)':COLORS[code].c}"><b>${l}</b><span class="n">${n}</span></button>`).join('') +
+    `</div></div>`;
+  pk.querySelectorAll('.pill').forEach(p=> p.onclick=()=>{ exClass=p.dataset.code; renderExam(); });
+
+  syncUrl();
+  const list = examsOf(exKhoa, exClass);
+  document.getElementById('exTitle').textContent =
+    exClass==='ALL' ? `Lịch thi Khóa ${exKhoa}` : `Lịch thi ${exClass} — ${CLASS_INFO[exClass].ten}`;
+  document.getElementById('exMeta').textContent = list.length ? `${list.length} môn thi · ${new Set(list.map(e=>e.ngay)).size} ngày` : '';
+
+  const body = document.getElementById('exBody');
+  if(!list.length){
+    body.innerHTML = `<div class="tt-body"><div class="empty">Chưa có lịch thi cho ${exClass==='ALL'?'khóa '+exKhoa:exClass}. Sinh viên theo dõi thông báo của Khoa/Phòng QLĐT.</div></div>`;
+    return;
+  }
+  const today = new Date(); today.setHours(0,0,0,0);
+  const groups = {};
+  list.forEach(e=> (groups[e.ngay]=groups[e.ngay]||[]).push(e));
+  body.innerHTML = Object.keys(groups).sort((a,b)=>dayKey(a).localeCompare(dayKey(b))).map(d=>{
+    const dt = parseVN(d);
+    const cls = dt.getTime()===today.getTime() ? 'today' : dt<today ? 'past' : '';
+    const diff = Math.round((dt-today)/86400000);
+    const note = diff===0 ? 'Hôm nay' : diff>0 ? `còn ${diff} ngày` : 'đã thi';
+    return `<div class="ex-day ${cls}">
+      <div class="ex-day-head"><span>${WEEKDAY[dt.getDay()]}, ${d}</span><span class="n">${groups[d].length} môn · ${note}</span></div>
+      ${groups[d].map(e=>`
+        <div class="ex-row">
+          <div class="ex-ca"><span>Ca</span>${e.ca}</div>
+          <div>
+            <div class="ex-ten">${e.ten}</div>
+            <div class="ex-sub">${exClass==='ALL'?`<span class="lop">${e.lops.join(', ')}</span> · `:''}${e.ma} · ${e.tin} TC · ${e.siso} SV</div>
+            <div class="ex-sub">${e.dv}</div>
+          </div>
+          <div class="ex-room"><b>${e.phong}</b><span>${e.ht || 'Chưa rõ hình thức'}</span></div>
+        </div>`).join('')}
+    </div>`;
+  }).join('');
+}
+
+function syncUrl(){
+  const q = new URLSearchParams(location.search);
+  ['tab','khoa','lop'].forEach(k=>q.delete(k));
+  if(view==='exam'){
+    q.set('tab','exam'); q.set('khoa',exKhoa);
+    if(exClass!=='ALL') q.set('lop',exClass);
+  }
+  const qs = q.toString();
+  history.replaceState(null,'', location.pathname + (qs?'?'+qs:'') + location.hash);
+}
+function setView(v){
+  view = v;
+  document.getElementById('navTT').classList.toggle('active', v==='tt');
+  document.getElementById('navExam').classList.toggle('active', v==='exam');
+  document.getElementById('viewTT').style.display = v==='tt' ? '' : 'none';
+  document.getElementById('viewExam').style.display = v==='exam' ? '' : 'none';
+  if(v==='exam') renderExam(); else syncUrl();
+}
+document.getElementById('navTT').addEventListener('click',()=>setView('tt'));
+document.getElementById('navExam').addEventListener('click',()=>setView('exam'));
+
 renderStats();
 render();
+
+// restore state from URL: ?tab=exam&khoa=66&lop=DS66A
+(function(){
+  const q = new URLSearchParams(location.search);
+  if(q.get('tab')!=='exam') return;
+  const k = q.get('khoa'), l = q.get('lop');
+  if(KHOA_LIST.some(x=>x.key===k)){
+    exKhoa = k;
+    if(l && classesOfKhoa(k).includes(l)) exClass = l;
+  } else if(l){
+    const found = KHOA_LIST.find(x=>classesOfKhoa(x.key).includes(l));
+    if(found){ exKhoa = found.key; exClass = l; }
+  }
+  setView('exam');
+})();
 </script>
 </body>
 </html>
