@@ -947,6 +947,7 @@ function render(){
   renderGvPicker();
   renderGrid();
   renderList();
+  if(view==='tt') syncUrl();
 }
 
 function setMode(newMode){
@@ -1094,10 +1095,15 @@ function renderExam(){
 
 function syncUrl(){
   const q = new URLSearchParams(location.search);
-  ['tab','khoa','lop'].forEach(k=>q.delete(k));
+  ['tab','khoa','lop','mode','gv'].forEach(k=>q.delete(k));
   if(view==='exam'){
     q.set('tab','exam'); q.set('khoa',exKhoa);
     if(exClass!=='ALL') q.set('lop',exClass);
+  } else {
+    q.set('mode',mode);
+    if(mode==='class'){ q.set('khoa',currentKhoa); q.set('lop',currentClass); }
+    else if(mode==='all') q.set('khoa',currentKhoa);
+    else if(currentGV) q.set('gv',currentGV);
   }
   const qs = q.toString();
   history.replaceState(null,'', location.pathname + (qs?'?'+qs:'') + location.hash);
@@ -1113,23 +1119,32 @@ function setView(v){
 document.getElementById('navTT').addEventListener('click',()=>setView('tt'));
 document.getElementById('navExam').addEventListener('click',()=>setView('exam'));
 
-renderStats();
-render();
+// restore state from URL:
+//   ?mode=class&khoa=66&lop=DS66A | ?mode=all&khoa=67 | ?mode=gv&gv=<tên>  (Thời khóa biểu)
+//   ?tab=exam&khoa=66&lop=DS66A                                              (Lịch thi)
+const initQ = new URLSearchParams(location.search);
+const qKhoa = initQ.get('khoa'), qLop = initQ.get('lop');
+const validKhoa = KHOA_LIST.some(x=>x.key===qKhoa);
+const lopKhoa = qLop && KHOA_LIST.find(x=>classesOfKhoa(x.key).includes(qLop));
+const isExam = initQ.get('tab')==='exam';
+let initMode = initQ.get('mode');
+if(isExam){
+  if(validKhoa){ exKhoa = qKhoa; if(qLop && classesOfKhoa(qKhoa).includes(qLop)) exClass = qLop; }
+  else if(lopKhoa){ exKhoa = lopKhoa.key; exClass = qLop; }
+} else {
+  if(validKhoa) currentKhoa = qKhoa;
+  else if(lopKhoa) currentKhoa = lopKhoa.key;
+  if(qLop && classesOfKhoa(currentKhoa).includes(qLop)) currentClass = qLop;
+  else currentClass = GROUPS_BY_KHOA[currentKhoa][0].classes[0];
+  const qGv = initQ.get('gv');
+  if(qGv && GV_LIST.includes(qGv)){ currentGV = qGv; if(!initMode) initMode = 'gv'; }
+  if(!['class','all','gv'].includes(initMode)) initMode = 'class';
+  if(initMode==='gv' && !currentGV) currentGV = GV_LIST[0];
+}
 
-// restore state from URL: ?tab=exam&khoa=66&lop=DS66A
-(function(){
-  const q = new URLSearchParams(location.search);
-  if(q.get('tab')!=='exam') return;
-  const k = q.get('khoa'), l = q.get('lop');
-  if(KHOA_LIST.some(x=>x.key===k)){
-    exKhoa = k;
-    if(l && classesOfKhoa(k).includes(l)) exClass = l;
-  } else if(l){
-    const found = KHOA_LIST.find(x=>classesOfKhoa(x.key).includes(l));
-    if(found){ exKhoa = found.key; exClass = l; }
-  }
-  setView('exam');
-})();
+renderStats();
+if(isExam){ render(); setView('exam'); }
+else setMode(initMode);
 </script>
 </body>
 </html>
