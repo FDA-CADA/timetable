@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Thời khóa biểu K66–K68 — Kỳ 1, 2026–2027</title>
+<title>Thời khóa biểu K66–K67 — Kỳ 2, 2026–2027</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap');
 
@@ -407,8 +407,8 @@ footer{margin-top:24px;font-size:12px;color:var(--ink-soft);border-top:1px solid
 <header>
   <div class="inner">
     <div>
-      <h1>Thời khóa biểu Kỳ 1 — Năm học 2026&ndash;2027</h1>
-      <p class="sub">Các khóa 66, 67, 68</p>
+      <h1>Thời khóa biểu Kỳ 2 — Năm học 2026&ndash;2027</h1>
+      <p class="sub">Các khóa 66, 67</p>
     </div>
     <div class="stat-strip" id="statStrip"></div>
   </div>
@@ -480,7 +480,7 @@ footer{margin-top:24px;font-size:12px;color:var(--ink-soft);border-top:1px solid
             <th>Giảng viên</th>
             <th>Lịch học</th>
             <th>Phòng</th>
-            <th>Bắt đầu</th>
+            <th>Thời gian</th>
             <th>Bộ môn</th>
           </tr>
         </thead>
@@ -506,7 +506,7 @@ footer{margin-top:24px;font-size:12px;color:var(--ink-soft);border-top:1px solid
   <div class="ex-note">Sinh viên kiểm tra kỹ ngày thi, ca thi và phòng thi; đến phòng thi trước giờ thi theo quy định của Nhà trường. Lịch có thể được điều chỉnh — vui lòng theo dõi thông báo mới nhất của Khoa/Phòng Quản lý đào tạo.</div>
 </div>
 
-  <footer>Dữ liệu tổng hợp từ K66.xlsx, K67.xlsx, K68.xlsx; lịch thi từ FDA_Lịch Thi_Kỳ Thu 2026.xlsx. Các học phần "ghép lớp" được hiển thị ở mọi lớp chuyên ngành cùng học. Thời gian bắt đầu là ngày dự kiến, định dạng ngày/tháng/năm.</footer>
+  <footer>Thời khóa biểu tổng hợp từ "TKB - K66-K67 - Kỳ Xuân 2027.xlsx", giảng viên từ lich_giang_toan_khoa.xlsx; lịch thi từ FDA_Lịch Thi_Kỳ Thu 2026.xlsx. Các học phần "ghép lớp" được hiển thị ở mọi lớp chuyên ngành cùng học. Ngày định dạng ngày/tháng/năm.</footer>
 </div>
 
 <script>
@@ -521,8 +521,7 @@ const PALETTE = [
 
 const KHOA_LIST = [
   {key:'66', label:'Khóa 66', year:'K66'},
-  {key:'67', label:'Khóa 67', year:'K67'},
-  {key:'68', label:'Khóa 68', year:'K68'}
+  {key:'67', label:'Khóa 67', year:'K67'}
 ];
 
 const GROUPS_BY_KHOA = {
@@ -533,29 +532,20 @@ const GROUPS_BY_KHOA = {
   '67': [
     {key:'DS67', label:'Chuyên ngành: Khoa học dữ liệu (DS67)', classes:['DS67A','DS67B','DS67C']},
     {key:'AI67', label:'Chuyên ngành: Trí tuệ nhân tạo (AI67)', classes:['AI67A','AI67B','AI67C']}
-  ],
-  '68': [
-    {key:'DS68', label:'Ngành: Khoa học dữ liệu (DS68)', classes:['DS68A','DS68B','AL68']},
-    {key:'AI68', label:'Ngành: Trí tuệ nhân tạo (AI68)', classes:['AI68A','AI68B']}
   ]
 };
 
 const CLASS_INFO = {
-  DS66A:{ten:'Khoa học dữ liệu 66A', siSo:43, khoa:'66'},
-  DS66B:{ten:'Khoa học dữ liệu 66B', siSo:43, khoa:'66'},
-  AI66A:{ten:'Trí tuệ nhân tạo 66A', siSo:41, khoa:'66'},
-  AI66B:{ten:'Trí tuệ nhân tạo 66B', siSo:39, khoa:'66'},
-  DS67A:{ten:'Khoa học dữ liệu 67A', siSo:36, khoa:'67'},
-  DS67B:{ten:'Khoa học dữ liệu 67B', siSo:36, khoa:'67'},
-  DS67C:{ten:'Khoa học dữ liệu 67C', siSo:32, khoa:'67'},
+  DS66A:{ten:'Khoa học dữ liệu 66A', siSo:42, khoa:'66'},
+  DS66B:{ten:'Khoa học dữ liệu 66B', siSo:42, khoa:'66'},
+  AI66A:{ten:'Trí tuệ nhân tạo 66A', siSo:37, khoa:'66'},
+  AI66B:{ten:'Trí tuệ nhân tạo 66B', siSo:33, khoa:'66'},
+  DS67A:{ten:'Khoa học dữ liệu 67A', siSo:34, khoa:'67'},
+  DS67B:{ten:'Khoa học dữ liệu 67B', siSo:33, khoa:'67'},
+  DS67C:{ten:'Khoa học dữ liệu 67C', siSo:31, khoa:'67'},
   AI67A:{ten:'Trí tuệ nhân tạo 67A', siSo:32, khoa:'67'},
-  AI67B:{ten:'Trí tuệ nhân tạo 67B', siSo:32, khoa:'67'},
-  AI67C:{ten:'Trí tuệ nhân tạo 67C', siSo:28, khoa:'67'},
-  DS68A:{ten:'Khoa học dữ liệu 68A', siSo:45, khoa:'68'},
-  DS68B:{ten:'Khoa học dữ liệu 68B', siSo:45, khoa:'68'},
-  AL68 :{ten:'Công nghệ logistic và quản trị chuỗi cung ứng 68', siSo:50, khoa:'68'},
-  AI68A:{ten:'Trí tuệ nhân tạo 68A', siSo:35, khoa:'68'},
-  AI68B:{ten:'Trí tuệ nhân tạo 68B', siSo:35, khoa:'68'}
+  AI67B:{ten:'Trí tuệ nhân tạo 67B', siSo:29, khoa:'67'},
+  AI67C:{ten:'Trí tuệ nhân tạo 67C', siSo:26, khoa:'67'}
 };
 
 // build a color per class, cycling the palette within each khoa's group order
@@ -568,116 +558,65 @@ Object.keys(GROUPS_BY_KHOA).forEach(k=>{
 });
 
 const DATA = [
-  {khoa:"66",lop:"DS66A",gv:"TS. Lương Văn Thiện",ma:"EP15.TOKT11113(126)_01",ten:"Học thống kê",tin:3,siso:43,tiet:"5,6",thu:6,phong:"A2-802",bd:"08/07/2026",bomon:"K. Khoa học dữ liệu và TTNT",lienhe:null,combined:false,combinedWith:[]},
-  {khoa:"66",lop:"DS66A",gv:"ThS. Trần Quang Toàn",ma:"EP15.TOKT11107(126)_01",ten:"Cơ sở dữ liệu nâng cao",tin:3,siso:43,tiet:"7,8",thu:6,phong:"A2-802",bd:"08/07/2026",bomon:"K. Khoa học dữ liệu và TTNT",lienhe:null,combined:false,combinedWith:[]},
-  {khoa:"66",lop:"DS66B",gv:"TS. Lương Văn Thiện",ma:"EP15.TOKT11113(126)_02",ten:"Học thống kê",tin:3,siso:43,tiet:"7,8",thu:6,phong:"A2-805",bd:"08/07/2026",bomon:"K. Khoa học dữ liệu và TTNT",lienhe:null,combined:false,combinedWith:[]},
-  {khoa:"66",lop:"DS66B",gv:"ThS. Lê Duy Khánh",ma:"EP15.TOKT11107(126)_02",ten:"Cơ sở dữ liệu nâng cao",tin:3,siso:43,tiet:"7,8",thu:4,phong:"A2-405",bd:"08/07/2026",bomon:"K. Khoa học dữ liệu và TTNT",lienhe:null,combined:false,combinedWith:[]},
-  {khoa:"66",lop:"DS66A",gv:"TS. Pham Thi Nguyệt Nga",ma:"EP15.NHTC1123(126)_01",ten:"Quản trị rủi ro tài chính",tin:3,siso:34,tiet:"3,4",thu:7,phong:"A2-805",bd:"08/08/2026",bomon:"V. Ngân hàng - Tài chính",lienhe:null,combined:true,combinedWith:["DS66B"]},
-  {khoa:"66",lop:"DS66B",gv:"TS. Pham Thi Nguyệt Nga",ma:"EP15.NHTC1123(126)_01",ten:"Quản trị rủi ro tài chính",tin:3,siso:34,tiet:"3,4",thu:7,phong:"A2-805",bd:"08/08/2026",bomon:"V. Ngân hàng - Tài chính",lienhe:null,combined:true,combinedWith:["DS66A"]},
-  {khoa:"66",lop:"DS66A",gv:"TS. Trần Thị Thùy Dung",ma:"EP15.NHTC1120(126)_01",ten:"Tài chính doanh nghiệp",tin:3,siso:34,tiet:"3,4",thu:2,phong:"A2-802",bd:"08/03/2026",bomon:"V. Ngân hàng - Tài chính",lienhe:"0829779888",combined:true,combinedWith:["DS66B"]},
-  {khoa:"66",lop:"DS66B",gv:"TS. Trần Thị Thùy Dung",ma:"EP15.NHTC1120(126)_01",ten:"Tài chính doanh nghiệp",tin:3,siso:34,tiet:"3,4",thu:2,phong:"A2-802",bd:"08/03/2026",bomon:"V. Ngân hàng - Tài chính",lienhe:"0829779888",combined:true,combinedWith:["DS66A"]},
-  {khoa:"66",lop:"DS66A",gv:"TS. Trần Thị Phương Mai",ma:"EP15.TMQT1145(126)_01",ten:"Quản trị tác nghiệp thương mại điện tử",tin:3,siso:50,tiet:"5,6",thu:3,phong:"A2-307",bd:"08/04/2026",bomon:"Viện TM&KTQT",lienhe:"0979683599",combined:true,combinedWith:["DS66B"]},
-  {khoa:"66",lop:"DS66B",gv:"TS. Trần Thị Phương Mai",ma:"EP15.TMQT1145(126)_01",ten:"Quản trị tác nghiệp thương mại điện tử",tin:3,siso:50,tiet:"5,6",thu:3,phong:"A2-307",bd:"08/04/2026",bomon:"Viện TM&KTQT",lienhe:"0979683599",combined:true,combinedWith:["DS66A"]},
-  {khoa:"66",lop:"DS66A",gv:"TS. Lê Việt Thủy",ma:"EP15.TMQT1154(126)_01",ten:"Thanh toán trong Thương mại điện tử",tin:3,siso:50,tiet:"3,4",thu:2,phong:"A2-306",bd:"08/03/2026",bomon:"Viện TM&KTQT",lienhe:"0906008489",combined:true,combinedWith:["DS66B"]},
-  {khoa:"66",lop:"DS66B",gv:"TS. Lê Việt Thủy",ma:"EP15.TMQT1154(126)_01",ten:"Thanh toán trong Thương mại điện tử",tin:3,siso:50,tiet:"3,4",thu:2,phong:"A2-306",bd:"08/03/2026",bomon:"Viện TM&KTQT",lienhe:"0906008489",combined:true,combinedWith:["DS66A"]},
-  {khoa:"66",lop:"DS66A",gv:"PGS. TS Hà Minh Hoàng",ma:"EP15.TOKT11103(126)_01",ten:"Các kỹ thuật và công cụ phân tích kinh doanh",tin:3,siso:33,tiet:"1,2",thu:2,phong:"A2-104",bd:"08/03/2026",bomon:"K. Khoa học dữ liệu và TTNT",lienhe:null,combined:false,combinedWith:[]},
-  {khoa:"66",lop:"DS66B",gv:"PGS. TS Hà Minh Hoàng",ma:"EP15.TOKT11103(126)_02",ten:"Các kỹ thuật và công cụ phân tích kinh doanh",tin:3,siso:39,tiet:"1,2",thu:3,phong:"A2-810",bd:"08/04/2026",bomon:"K. Khoa học dữ liệu và TTNT",lienhe:null,combined:false,combinedWith:[]},
-  {khoa:"66",lop:"DS66A",gv:"TS. Nguyễn Trung Thành*",ma:"EP15.TOKT11134(126)_01",ten:"Công nghệ Blockchain",tin:3,siso:33,tiet:"5,6",thu:4,phong:"A2-810",bd:"08/05/2026",bomon:"K. Khoa học dữ liệu và TTNT",lienhe:"0868 887 986",combined:false,combinedWith:[]},
-  {khoa:"66",lop:"DS66B",gv:"TS. Nguyễn Trung Thành*",ma:"EP15.TOKT11134(126)_02",ten:"Công nghệ Blockchain",tin:3,siso:39,tiet:"7,8",thu:4,phong:"A2-405",bd:"08/05/2026",bomon:"K. Khoa học dữ liệu và TTNT",lienhe:"0869 887 986",combined:false,combinedWith:[]},
-  {khoa:"66",lop:"DS66A",gv:"ThS. Phạm Tuấn Anh",ma:"EP15.TOKT11117(126)_01",ten:"Lập trình hướng đối tượng với Java",tin:3,siso:27,tiet:"3,4",thu:5,phong:"A2-307",bd:"08/06/2026",bomon:"K. Khoa học dữ liệu và TTNT",lienhe:null,combined:true,combinedWith:["DS66B"]},
-  {khoa:"66",lop:"DS66B",gv:"ThS. Phạm Tuấn Anh",ma:"EP15.TOKT11117(126)_01",ten:"Lập trình hướng đối tượng với Java",tin:3,siso:27,tiet:"3,4",thu:5,phong:"A2-307",bd:"08/06/2026",bomon:"K. Khoa học dữ liệu và TTNT",lienhe:null,combined:true,combinedWith:["DS66A"]},
-  {khoa:"66",lop:"DS66A",gv:"ThS. Lê Duy Khánh",ma:"EP15.CNTT1164(126)_01",ten:"Thiết kế và Lập trình Web",tin:3,siso:27,tiet:"5,6",thu:5,phong:"A2-813",bd:"08/06/2026",bomon:"K. Khoa học dữ liệu và TTNT",lienhe:null,combined:true,combinedWith:["DS66B"]},
-  {khoa:"66",lop:"DS66B",gv:"ThS. Lê Duy Khánh",ma:"EP15.CNTT1164(126)_01",ten:"Thiết kế và Lập trình Web",tin:3,siso:27,tiet:"5,6",thu:5,phong:"A2-813",bd:"08/06/2026",bomon:"K. Khoa học dữ liệu và TTNT",lienhe:null,combined:true,combinedWith:["DS66A"]},
-  {khoa:"66",lop:"AI66A",gv:"ThS. Trần Quang Toàn",ma:"EP16.TIHT1104(126)_01",ten:"Kỹ nghệ phần mềm",tin:3,siso:41,tiet:"5,6",thu:3,phong:"A2-805",bd:"08/04/2026",bomon:"K. Khoa học dữ liệu và TTNT",lienhe:null,combined:false,combinedWith:[]},
-  {khoa:"66",lop:"AI66A",gv:"ThS. Lê Duy Khánh",ma:"EP16.CNTT1164(126)_01",ten:"Thiết kế và Lập trình Web",tin:3,siso:41,tiet:"7,8",thu:5,phong:"A2-805",bd:"08/06/2026",bomon:"K. Khoa học dữ liệu và TTNT",lienhe:null,combined:false,combinedWith:[]},
-  {khoa:"66",lop:"AI66A",gv:"TS. Nguyễn Thị Kim Ngân",ma:"EP16.TOKT11118(126)_01",ten:"Mạng nơ-ron học sâu",tin:3,siso:41,tiet:"5,6",thu:5,phong:"A2-802",bd:"08/06/2026",bomon:"K. Khoa học dữ liệu và TTNT",lienhe:null,combined:false,combinedWith:[]},
-  {khoa:"66",lop:"AI66A",gv:"ThS. Ngô Thái Hòa",ma:"EP16.TOKT11130(126)_01",ten:"Trực quan hóa dữ liệu",tin:3,siso:41,tiet:"3,4",thu:3,phong:"A2-306",bd:"08/04/2026",bomon:"K. Khoa học dữ liệu và TTNT",lienhe:null,combined:false,combinedWith:[]},
-  {khoa:"66",lop:"AI66A",gv:"PGS. TS Hà Minh Hoàng",ma:"EP16.TOKT11103(126)_01",ten:"Các kỹ thuật và công cụ phân tích kinh doanh",tin:3,siso:41,tiet:"1,2",thu:4,phong:"A2-805",bd:"08/05/2026",bomon:"K. Khoa học dữ liệu và TTNT",lienhe:null,combined:false,combinedWith:[]},
-  {khoa:"66",lop:"AI66A",gv:"TS. Lê Thị Hồng Thuận",ma:"LLNL1107(126)_19",ten:"Chủ nghĩa xã hội khoa học",tin:3,siso:41,tiet:"3,4",thu:4,phong:"A2-306",bd:"08/05/2026",bomon:"K.LLCT",lienhe:"0977266982",combined:false,combinedWith:[]},
-  {khoa:"66",lop:"AI66B",gv:"ThS. Đàm Tiến Thành",ma:"EP16.TIHT1104(126)_02",ten:"Kỹ nghệ phần mềm",tin:3,siso:39,tiet:"7,8",thu:4,phong:"A2-305",bd:"08/05/2026",bomon:"K. Khoa học dữ liệu và TTNT",lienhe:null,combined:false,combinedWith:[]},
-  {khoa:"66",lop:"AI66B",gv:"ThS. Trần Quang Toàn",ma:"EP16.CNTT116(126)_02",ten:"Thiết kế và Lập trình Web",tin:3,siso:39,tiet:"7,8",thu:3,phong:"A2-405",bd:"08/04/2026",bomon:"K. Khoa học dữ liệu và TTNT",lienhe:null,combined:false,combinedWith:[]},
-  {khoa:"66",lop:"AI66B",gv:"TS. Nguyễn Thị Kim Ngân",ma:"EP16.TOKT11118(126)_02",ten:"Mạng nơ-ron học sâu",tin:3,siso:39,tiet:"5,6",thu:4,phong:"A2-405",bd:"08/05/2026",bomon:"K. Khoa học dữ liệu và TTNT",lienhe:null,combined:false,combinedWith:[]},
-  {khoa:"66",lop:"AI66B",gv:"ThS. Ngô Thái Hòa",ma:"EP16.TOKT11130(126)_02",ten:"Trực quan hóa dữ liệu",tin:3,siso:39,tiet:"3,4",thu:5,phong:"A2-810",bd:"08/06/2026",bomon:"K. Khoa học dữ liệu và TTNT",lienhe:null,combined:false,combinedWith:[]},
-  {khoa:"66",lop:"AI66B",gv:"PGS. TS Hà Minh Hoàng",ma:"EP16.TOKT11103(126)_02",ten:"Các kỹ thuật và công cụ phân tích kinh doanh",tin:3,siso:39,tiet:"1,2",thu:6,phong:"A2-810",bd:"08/07/2026",bomon:"K. Khoa học dữ liệu và TTNT",lienhe:null,combined:false,combinedWith:[]},
-  {khoa:"66",lop:"AI66B",gv:"TS. Nguyễn Thị Thắm",ma:"LLNL1107(126)_20",ten:"Chủ nghĩa xã hội khoa học",tin:3,siso:39,tiet:"5,6",thu:3,phong:"A2-405",bd:"08/04/2026",bomon:"K.LLCT",lienhe:"0912300971",combined:false,combinedWith:[]},
-  {khoa:"66",lop:"AI66A",gv:"TS. Phạm Thảo",ma:"EP16.CNTT1159",ten:"Quản lý dự án Công nghệ thông tin",tin:3,siso:25,tiet:"5,6",thu:6,phong:"A2-806",bd:"08/07/2026",bomon:"K. Khoa học dữ liệu và TTNT",lienhe:null,combined:true,combinedWith:["AI66B"]},
-  {khoa:"66",lop:"AI66B",gv:"TS. Phạm Thảo",ma:"EP16.CNTT1159",ten:"Quản lý dự án Công nghệ thông tin",tin:3,siso:25,tiet:"5,6",thu:6,phong:"A2-806",bd:"08/07/2026",bomon:"K. Khoa học dữ liệu và TTNT",lienhe:null,combined:true,combinedWith:["AI66A"]},
-  {khoa:"67",lop:"DS67A",gv:"TS. Trương Như Hiếu",ma:"EP15.KHMA1101(126)_01",ten:"Kinh tế vĩ mô 1",tin:3,siso:36,tiet:"5,6",thu:2,phong:"A2-806",bd:"08/03/2026",bomon:"K. Kinh tế học",lienhe:"0364153768",combined:false,combinedWith:[]},
-  {khoa:"67",lop:"DS67A",gv:"TS. Trần Đức Minh",ma:"EP15.TOKT11106(126)_01",ten:"Công nghệ mạng và truyền thông",tin:3,siso:36,tiet:"7,8",thu:2,phong:"A2-305",bd:"08/03/2026",bomon:"K.KHDL&TTNT",lienhe:null,combined:false,combinedWith:[]},
-  {khoa:"67",lop:"DS67A",gv:"ThS. Bùi Dương Hải",ma:"EP15.TOKT1110(126)_01",ten:"Thống kê toán",tin:3,siso:36,tiet:"5,6",thu:3,phong:"A2-806",bd:"08/04/2026",bomon:"K. Toán Kinh tế",lienhe:"0904235498",combined:false,combinedWith:[]},
-  {khoa:"67",lop:"DS67A",gv:"ThS. Tạ Đình Quý",ma:"EP15.TOKT11105(126)_01",ten:"Cấu trúc dữ liệu và thuật toán với Python",tin:3,siso:36,tiet:"7,8",thu:3,phong:"A2-806",bd:"08/04/2026",bomon:"K.KHDL&TTNT",lienhe:null,combined:false,combinedWith:[]},
-  {khoa:"67",lop:"DS67A",gv:"TS. Trần Hùng",ma:"EP15.TOKT11123(126)_01",ten:"Phân tích dữ liệu với Python",tin:3,siso:36,tiet:"5,6",thu:4,phong:"A2-305",bd:"08/05/2026",bomon:"K.KHDL&TTNT",lienhe:null,combined:false,combinedWith:[]},
-  {khoa:"67",lop:"DS67A",gv:"Lương Lê Ngọc Hải",ma:null,ten:"Bóng đá",tin:null,siso:37,tiet:"1,2",thu:6,phong:null,bd:null,bomon:"Bộ môn GDTC",lienhe:"0983361412",combined:false,combinedWith:[]},
-  {khoa:"67",lop:"DS67B",gv:"TS. Trương Như Hiếu",ma:"EP15.KHMA1101(126)_02",ten:"Kinh tế vĩ mô 1",tin:3,siso:36,tiet:"7,8",thu:4,phong:"A2-1003",bd:"08/06/2026",bomon:"K. Kinh tế học",lienhe:"0364153768",combined:false,combinedWith:[]},
-  {khoa:"67",lop:"DS67B",gv:"TS. Trần Đức Minh",ma:"EP15.TOKT11106(126)_02",ten:"Công nghệ mạng và truyền thông",tin:3,siso:36,tiet:"5,6",thu:2,phong:"A2-405",bd:"08/03/2026",bomon:"K.KHDL&TTNT",lienhe:null,combined:false,combinedWith:[]},
-  {khoa:"67",lop:"DS67B",gv:"ThS. Bùi Dương Hải",ma:"EP15.TOKT1110(126)_02",ten:"Thống kê toán",tin:3,siso:36,tiet:"7,8",thu:5,phong:"A2-305",bd:"08/06/2026",bomon:"K. Toán Kinh tế",lienhe:null,combined:false,combinedWith:[]},
-  {khoa:"67",lop:"DS67B",gv:"ThS. Tạ Đình Quý",ma:"EP15.TOKT11105(126)_02",ten:"Cấu trúc dữ liệu và thuật toán với Python",tin:3,siso:36,tiet:"3,4",thu:3,phong:"A2-307",bd:"08/04/2026",bomon:"K.KHDL&TTNT",lienhe:null,combined:false,combinedWith:[]},
-  {khoa:"67",lop:"DS67B",gv:"TS. Vũ Đức Minh",ma:"EP15.TOKT11123(126)_02",ten:"Phân tích dữ liệu với Python",tin:3,siso:36,tiet:"1,2",thu:3,phong:"A2-305",bd:"08/04/2026",bomon:"K.KHDL&TTNT",lienhe:null,combined:false,combinedWith:[]},
-  {khoa:"67",lop:"DS67B",gv:"Tống Xuân Ngọc",ma:null,ten:"Bóng bàn",tin:null,siso:37,tiet:"1,2",thu:4,phong:null,bd:null,bomon:"Bộ môn GDTC",lienhe:"0813002888",combined:false,combinedWith:[]},
-  {khoa:"67",lop:"DS67C",gv:"TS. Trương Như Hiếu",ma:"EP15.KHMA1101(126)_03",ten:"Kinh tế vĩ mô 1",tin:3,siso:32,tiet:"7,8",thu:2,phong:"A2-206",bd:"08/03/2026",bomon:"K. Kinh tế học",lienhe:"0364153768",combined:false,combinedWith:[]},
-  {khoa:"67",lop:"DS67C",gv:"ThS. Trịnh Văn Chiến",ma:"EP15.TOKT11106(126)_03",ten:"Công nghệ mạng và truyền thông",tin:3,siso:32,tiet:"5,6",thu:3,phong:"A2-810",bd:"08/04/2026",bomon:"K.KHDL&TTNT",lienhe:null,combined:false,combinedWith:[]},
-  {khoa:"67",lop:"DS67C",gv:"ThS. Vũ Thị Bích Ngọc",ma:"EP15.TOKT1110(126)_03",ten:"Thống kê toán",tin:3,siso:32,tiet:"5,6",thu:2,phong:"A2-211",bd:"08/03/2026",bomon:"K. Toán Kinh tế",lienhe:"0912328288",combined:false,combinedWith:[]},
-  {khoa:"67",lop:"DS67C",gv:"ThS. Nguyễn Thanh Hoàng",ma:"EP15.TOKT11105(126)_03",ten:"Cấu trúc dữ liệu và thuật toán với Python",tin:3,siso:32,tiet:"7,8",thu:5,phong:"A2-206",bd:"08/06/2026",bomon:"K.KHDL&TTNT",lienhe:null,combined:false,combinedWith:[]},
-  {khoa:"67",lop:"DS67C",gv:"TS. Vũ Huấn",ma:"EP15.TOKT11123(126)_03",ten:"Phân tích dữ liệu với Python",tin:3,siso:32,tiet:"3,4",thu:3,phong:"A2-810",bd:"08/04/2026",bomon:"K.KHDL&TTNT",lienhe:null,combined:false,combinedWith:[]},
-  {khoa:"67",lop:"DS67C",gv:"Tống Xuân Ngọc",ma:null,ten:"Bóng bàn",tin:null,siso:33,tiet:"1,2",thu:2,phong:null,bd:null,bomon:"Bộ môn GDTC",lienhe:"0813002888",combined:false,combinedWith:[]},
-  {khoa:"67",lop:"DS67A",gv:"TS. Nguyễn Thị Thanh Diệp",ma:"EP15.KTKE1101(126)_01",ten:"Nguyên lý kế toán",tin:3,siso:37,tiet:"5,6",thu:6,phong:"A2-305",bd:"08/07/2026",bomon:"V. Kế Toán - Kiểm toán",lienhe:"0988453399",combined:true,combinedWith:["DS67B"]},
-  {khoa:"67",lop:"DS67B",gv:"TS. Nguyễn Thị Thanh Diệp",ma:"EP15.KTKE1101(126)_01",ten:"Nguyên lý kế toán",tin:3,siso:37,tiet:"5,6",thu:6,phong:"A2-305",bd:"08/07/2026",bomon:"V. Kế Toán - Kiểm toán",lienhe:"0988453399",combined:true,combinedWith:["DS67A"]},
-  {khoa:"67",lop:"DS67B",gv:"TS. Nguyễn Thị Thanh Diệp",ma:"EP15.KTKE1101(126)_02",ten:"Nguyên lý kế toán",tin:3,siso:36,tiet:"7,8",thu:6,phong:"A2-305",bd:"08/07/2026",bomon:"V. Kế Toán - Kiểm toán",lienhe:"0988453399",combined:true,combinedWith:["DS67C"]},
-  {khoa:"67",lop:"DS67C",gv:"TS. Nguyễn Thị Thanh Diệp",ma:"EP15.KTKE1101(126)_02",ten:"Nguyên lý kế toán",tin:3,siso:36,tiet:"7,8",thu:6,phong:"A2-305",bd:"08/07/2026",bomon:"V. Kế Toán - Kiểm toán",lienhe:"0988453399",combined:true,combinedWith:["DS67B"]},
-  {khoa:"67",lop:"DS67A",gv:"PGS. TS. Phùng Thanh Quang",ma:"EP15.NHTM1121(126)_01",ten:"Ngân hàng thương mại",tin:3,siso:25,tiet:"3,4",thu:5,phong:"A2-510",bd:"08/06/2026",bomon:"V. Ngân hàng - TC",lienhe:"0904657189",combined:true,combinedWith:["DS67B", "DS67C"]},
-  {khoa:"67",lop:"DS67B",gv:"PGS. TS. Phùng Thanh Quang",ma:"EP15.NHTM1121(126)_01",ten:"Ngân hàng thương mại",tin:3,siso:25,tiet:"3,4",thu:5,phong:"A2-510",bd:"08/06/2026",bomon:"V. Ngân hàng - TC",lienhe:"0904657189",combined:true,combinedWith:["DS67A", "DS67C"]},
-  {khoa:"67",lop:"DS67C",gv:"PGS. TS. Phùng Thanh Quang",ma:"EP15.NHTM1121(126)_01",ten:"Ngân hàng thương mại",tin:3,siso:25,tiet:"3,4",thu:5,phong:"A2-510",bd:"08/06/2026",bomon:"V. Ngân hàng - TC",lienhe:"0904657189",combined:true,combinedWith:["DS67A", "DS67B"]},
-  {khoa:"67",lop:"AI67A",gv:"ThS. Phạm Đức Chung",ma:"EP16.LUCS1129(126)_01",ten:"Pháp luật đại cương",tin:3,siso:32,tiet:"7,8",thu:3,phong:"A2-206",bd:"08/04/2026",bomon:"K.LLCT",lienhe:"0941479845",combined:false,combinedWith:[]},
-  {khoa:"67",lop:"AI67A",gv:"TS. Nguyễn Phúc Hải",ma:"EP16.KHMI1101(126)_01",ten:"Kinh tế vĩ mô 1",tin:3,siso:32,tiet:"5,6",thu:4,phong:"A2-304",bd:"08/05/2026",bomon:"K. Kinh tế học",lienhe:"0987458005",combined:false,combinedWith:[]},
-  {khoa:"67",lop:"AI67A",gv:"TS. Nguyễn Trọng Nghĩa",ma:"EP16.TOKT11121(126)_01",ten:"Nhập môn Trí tuệ nhân tạo",tin:3,siso:32,tiet:"7,8",thu:2,phong:"A2-211",bd:"08/03/2026",bomon:"K.KHDL&TTNT",lienhe:null,combined:false,combinedWith:[]},
-  {khoa:"67",lop:"AI67A",gv:"TS. Trần Đức Minh",ma:"EP16.TOKT11120(126)_01",ten:"Nhập môn cơ sở dữ liệu",tin:3,siso:32,tiet:"7,8",thu:4,phong:"A2-211",bd:"08/05/2026",bomon:"K.KHDL&TTNT",lienhe:null,combined:false,combinedWith:[]},
-  {khoa:"67",lop:"AI67A",gv:"Vũ Đức Minh",ma:"EP16.TOKT11105(126)_01",ten:"Cấu trúc dữ liệu và giải thuật với Python",tin:3,siso:32,tiet:"3,4",thu:2,phong:"A2-409",bd:"08/03/2026",bomon:"K.KHDL&TTNT",lienhe:null,combined:false,combinedWith:[]},
-  {khoa:"67",lop:"AI67A",gv:"TS. Trần Hùng",ma:"EP16.TOKT11123(126)_01",ten:"Phân tích dữ liệu với Python",tin:3,siso:32,tiet:"3,4",thu:3,phong:"A2-510",bd:"08/04/2026",bomon:"K.KHDL&TTNT",lienhe:null,combined:false,combinedWith:[]},
-  {khoa:"67",lop:"AI67A",gv:"Lương Lê Ngọc Hải",ma:null,ten:"Bóng đá",tin:null,siso:32,tiet:"1,2",thu:4,phong:null,bd:"08/05/2026",bomon:"Bộ môn GDTC",lienhe:"0983361412",combined:false,combinedWith:[]},
-  {khoa:"67",lop:"AI67B",gv:"ThS. Trần Nguyên Khánh",ma:"EP16.LUCS1129(126)_02",ten:"Pháp luật đại cương",tin:3,siso:32,tiet:"7,8",thu:2,phong:"A2-209",bd:"08/03/2026",bomon:"K.LLCT",lienhe:"0941479845",combined:false,combinedWith:[]},
-  {khoa:"67",lop:"AI67B",gv:"TS. Nguyễn Phúc Hải",ma:"EP16.KHMI1101(126)_02",ten:"Kinh tế vĩ mô 1",tin:3,siso:32,tiet:"5,6",thu:2,phong:"A2-810",bd:"08/03/2026",bomon:"K. Kinh tế học",lienhe:"0987458005",combined:false,combinedWith:[]},
-  {khoa:"67",lop:"AI67B",gv:"TS. Nguyễn Trọng Nghĩa",ma:"EP16.TOKT11121(126)_02",ten:"Nhập môn Trí tuệ nhân tạo",tin:3,siso:32,tiet:"7,8",thu:4,phong:"A2-206",bd:"08/05/2026",bomon:"K.KHDL&TTNT",lienhe:null,combined:false,combinedWith:[]},
-  {khoa:"67",lop:"AI67B",gv:"TS. Trần Hùng",ma:"EP16.TOKT11120(126)_02",ten:"Nhập môn cơ sở dữ liệu",tin:3,siso:32,tiet:"5,6",thu:3,phong:"A2-104",bd:"08/04/2026",bomon:"K.KHDL&TTNT",lienhe:null,combined:false,combinedWith:[]},
-  {khoa:"67",lop:"AI67B",gv:"TS. Vũ Đức Minh",ma:"EP16.TOKT11105(126)_02",ten:"Cấu trúc dữ liệu và giải thuật với Python",tin:3,siso:32,tiet:"3,4",thu:3,phong:"A2-410",bd:"08/04/2026",bomon:"K.KHDL&TTNT",lienhe:null,combined:false,combinedWith:[]},
-  {khoa:"67",lop:"AI67B",gv:"TS. Vũ Huấn",ma:"EP16.TOKT11123(126)_02",ten:"Phân tích dữ liệu với Python",tin:3,siso:32,tiet:"3,4",thu:4,phong:"A2-307",bd:"08/05/2026",bomon:"K.KHDL&TTNT",lienhe:null,combined:false,combinedWith:[]},
-  {khoa:"67",lop:"AI67B",gv:"Hoàng Đình Hôm",ma:null,ten:"Bóng đá",tin:null,siso:32,tiet:"1,2",thu:2,phong:null,bd:"08/03/2026",bomon:"Bộ môn GDTC",lienhe:"0988414253",combined:false,combinedWith:[]},
-  {khoa:"67",lop:"AI67C",gv:"ThS. Phạm Đức Chung",ma:"EP16.LUCS1129(126)_03",ten:"Pháp luật đại cương",tin:3,siso:28,tiet:"7,8",thu:5,phong:"A2-204",bd:"08/06/2026",bomon:"K.LLCT",lienhe:null,combined:false,combinedWith:[]},
-  {khoa:"67",lop:"AI67C",gv:"TS. Nguyễn Phúc Hải",ma:"EP16.KHMI1101(126)_03",ten:"Kinh tế vĩ mô 1",tin:3,siso:28,tiet:"5,6",thu:6,phong:"A2-206",bd:"08/07/2026",bomon:"K. Kinh tế học",lienhe:"0987458005",combined:false,combinedWith:[]},
-  {khoa:"67",lop:"AI67C",gv:"TS. Nguyễn Trọng Nghĩa",ma:"EP16.TOKT11121(126)_03",ten:"Nhập môn Trí tuệ nhân tạo",tin:3,siso:28,tiet:"7,8",thu:6,phong:"A2-206",bd:"08/07/2026",bomon:"K.KHDL&TTNT",lienhe:null,combined:false,combinedWith:[]},
-  {khoa:"67",lop:"AI67C",gv:"TS. Trần Hùng",ma:"EP16.TOKT11120(126)_03",ten:"Nhập môn cơ sở dữ liệu",tin:3,siso:28,tiet:"7,8",thu:4,phong:"A2-209",bd:"08/05/2026",bomon:"K.KHDL&TTNT",lienhe:null,combined:false,combinedWith:[]},
-  {khoa:"67",lop:"AI67C",gv:"ThS. Nguyễn Thanh Hoàng",ma:"EP16.TOKT11105(126)_03",ten:"Cấu trúc dữ liệu và giải thuật với Python",tin:3,siso:28,tiet:"5,6",thu:5,phong:"A2-104",bd:"08/06/2026",bomon:"K.KHDL&TTNT",lienhe:null,combined:false,combinedWith:[]},
-  {khoa:"67",lop:"AI67C",gv:"TS. Trần Đức Minh",ma:"EP16.TOKT11123(126)_03",ten:"Phân tích dữ liệu với Python",tin:3,siso:28,tiet:"5,6",thu:4,phong:"A2-806",bd:"08/05/2026",bomon:"K.KHDL&TTNT",lienhe:null,combined:false,combinedWith:[]},
-  {khoa:"67",lop:"AI67C",gv:"Tống Xuân Ngọc",ma:null,ten:"Bóng bàn",tin:null,siso:28,tiet:"5,6",thu:2,phong:null,bd:"08/03/2026",bomon:"Bộ môn GDTC",lienhe:"0813002888",combined:false,combinedWith:[]},
-  {khoa:"68",lop:"DS68A",gv:"ThS. Đàm Tiến Thành",ma:"EP15.TOCB1101(126)_01",ten:"Đại số tuyến tính",tin:3,siso:45,tiet:"3,4",thu:5,phong:"A2-814",bd:"09/10/2026",bomon:"K.KHDL&TTNT",lienhe:null,combined:false,combinedWith:[]},
-  {khoa:"68",lop:"DS68A",gv:"TS. Nguyễn Tuấn Long",ma:"EP15.TOCB1113(126)_01",ten:"Giải tích",tin:3,siso:45,tiet:"1,2",thu:5,phong:"A2-707",bd:"09/10/2026",bomon:"K.KHDL&TTNT",lienhe:"0982746235",combined:false,combinedWith:[]},
-  {khoa:"68",lop:"DS68A",gv:"PGS.TS. Nguyễn Trung Thành",ma:"EP15.TOKT11138(126)_01",ten:"Nhập môn Khoa học dữ liệu",tin:3,siso:45,tiet:"5,6",thu:4,phong:"A2-401",bd:"09/09/2026",bomon:"K.KHDL&TTNT",lienhe:null,combined:false,combinedWith:[]},
-  {khoa:"68",lop:"DS68A",gv:"TS Nguyễn Văn Thuân",ma:"LLNL1105(126)_11",ten:"Triết học Mác - Lênin",tin:3,siso:45,tiet:"5,6",thu:6,phong:"A2-309",bd:"09/11/2026",bomon:"K.LLCT",lienhe:"0916251915",combined:false,combinedWith:[]},
-  {khoa:"68",lop:"DS68A",gv:"TS. Võ Thị Hồng Hạnh",ma:"LLNL1106(126)_17",ten:"Kinh tế chính trị Mác - Lê Nin",tin:2,siso:45,tiet:"7,8",thu:3,phong:"A2-306",bd:"09/08/2026",bomon:"K.LLCT",lienhe:"0985798886",combined:false,combinedWith:[]},
-  {khoa:"68",lop:"DS68A",gv:"Vũ Xuân Tình",ma:"GDTC1101(126)_10",ten:"Giáo dục thể chất",tin:2,siso:45,tiet:"Ca 2",thu:2,phong:"Sân thể dục",bd:"09/07/2026",bomon:"Bộ môn GDTC",lienhe:"0912081985",combined:false,combinedWith:[]},
-  {khoa:"68",lop:"DS68B",gv:"TS. Bùi Quốc Hoàn",ma:"EP15.TOCB1101(126)_02",ten:"Đại số tuyến tính",tin:3,siso:45,tiet:"5,6",thu:3,phong:"A2-707",bd:"09/08/2026",bomon:"K.KHDL&TTNT",lienhe:"0983386428",combined:false,combinedWith:[]},
-  {khoa:"68",lop:"DS68B",gv:"TS. Nguyễn Tuấn Long",ma:"EP15.TOCB1113(126)_02",ten:"Giải tích",tin:3,siso:45,tiet:"3,4",thu:2,phong:"A2-108",bd:"09/07/2026",bomon:"K.KHDL&TTNT",lienhe:"0982746235",combined:false,combinedWith:[]},
-  {khoa:"68",lop:"DS68B",gv:"PGS.TS. Nguyễn Trung Thành",ma:"EP15.TOKT11138(126)_02",ten:"Nhập môn Khoa học dữ liệu",tin:3,siso:45,tiet:"5,6",thu:5,phong:"A2-106",bd:"09/10/2026",bomon:"K.KHDL&TTNT",lienhe:null,combined:false,combinedWith:[]},
-  {khoa:"68",lop:"DS68B",gv:"ThS Nguyễn Thị Mai Lan",ma:"LLNL1105(126)_12",ten:"Triết học Mác - Lênin",tin:3,siso:45,tiet:"3,4",thu:5,phong:"A2-801",bd:"09/10/2026",bomon:"K.LLCT",lienhe:"0988177357",combined:false,combinedWith:[]},
-  {khoa:"68",lop:"DS68B",gv:"TS. Võ Thị Hồng Hạnh",ma:"LLNL1106(126)_18",ten:"Kinh tế chính trị Mác - Lê Nin",tin:2,siso:45,tiet:"7,8",thu:2,phong:"A2-307",bd:"09/07/2026",bomon:"K.LLCT",lienhe:"0985798886",combined:false,combinedWith:[]},
-  {khoa:"68",lop:"DS68B",gv:"Lưu Vũ Lương",ma:"GDTC1101(126)_11",ten:"Giáo dục thể chất",tin:2,siso:45,tiet:"Ca 4",thu:4,phong:"Sân thể dục",bd:"09/09/2026",bomon:"Bộ môn GDTC",lienhe:"0983942870",combined:false,combinedWith:[]},
-  {khoa:"68",lop:"AL68",gv:"TS. Vũ Huấn",ma:"EP20.TOCB1101(126)_01",ten:"Đại số tuyến tính",tin:3,siso:50,tiet:"1,2",thu:5,phong:"A2-516",bd:"09/10/2026",bomon:"K.KHDL&TTNT",lienhe:null,combined:false,combinedWith:[]},
-  {khoa:"68",lop:"AL68",gv:"TS. Nguyễn Tuấn Long",ma:"EP20.TOCB1113(126)_01",ten:"Giải tích",tin:3,siso:50,tiet:"3,4",thu:6,phong:"A2-105",bd:"09/11/2026",bomon:"K.KHDL&TTNT",lienhe:"0982746235",combined:false,combinedWith:[]},
-  {khoa:"68",lop:"AL68",gv:"PGS.TS. Nguyễn Trung Thành",ma:"EP20.TOKT11138(126)_01",ten:"Nhập môn Khoa học dữ liệu",tin:3,siso:50,tiet:"7,8",thu:4,phong:"A2-303",bd:"09/09/2026",bomon:"K.KHDL&TTNT",lienhe:null,combined:false,combinedWith:[]},
-  {khoa:"68",lop:"AL68",gv:"TS. Nguyễn Thị Lê Thư",ma:"LLNL1105(126)_13",ten:"Triết học Mác - Lênin",tin:3,siso:50,tiet:"3,4",thu:5,phong:"A2-707",bd:"09/10/2026",bomon:"K.LLCT",lienhe:"0989581386",combined:false,combinedWith:[]},
-  {khoa:"68",lop:"AL68",gv:"PGS.TS. Nguyễn Thị Thanh Hiếu",ma:"LLNL1106(126)_21",ten:"Kinh tế chính trị Mác - Lê Nin",tin:2,siso:50,tiet:"3,4",thu:3,phong:"A2-801",bd:"09/08/2026",bomon:"K.LLCT",lienhe:"0904160775",combined:false,combinedWith:[]},
-  {khoa:"68",lop:"AL68",gv:"Nguyễn Kiêm Sao",ma:"GDTC1101(126)_14",ten:"Giáo dục thể chất",tin:2,siso:50,tiet:"Ca 4",thu:3,phong:"Sân thể dục",bd:"09/08/2026",bomon:"Bộ môn GDTC",lienhe:"0326236789",combined:false,combinedWith:[]},
-  {khoa:"68",lop:"AI68A",gv:"ThS. Đàm Tiến Thành",ma:"EP16.TOCB1101(126)_01",ten:"Đại số tuyến tính",tin:3,siso:35,tiet:"5,6",thu:5,phong:"A2-705",bd:"09/10/2026",bomon:"K.KHDL&TTNT",lienhe:null,combined:false,combinedWith:[]},
-  {khoa:"68",lop:"AI68A",gv:"PGS.TS. Nguyễn Trung Thành",ma:"EP16.TOCB1113(126)_01",ten:"Giải tích",tin:3,siso:35,tiet:"3,4",thu:3,phong:"A2-705",bd:"09/08/2026",bomon:"K.KHDL&TTNT",lienhe:null,combined:false,combinedWith:[]},
-  {khoa:"68",lop:"AI68A",gv:"ThS. Trần Quang Toàn",ma:"EP16.CNTT1116(126)_01",ten:"Nhập môn Công nghệ thông tin",tin:3,siso:35,tiet:"7,8",thu:4,phong:"A2-806",bd:"09/09/2026",bomon:"K.KHDL&TTNT",lienhe:null,combined:false,combinedWith:[]},
-  {khoa:"68",lop:"AI68A",gv:"TS. Lê Thị Hoa",ma:"LLNL1105(126)_14",ten:"Triết học Mác - Lênin",tin:3,siso:35,tiet:"7,8",thu:5,phong:"A2-806",bd:"09/10/2026",bomon:"K.LLCT",lienhe:"0916447919",combined:false,combinedWith:[]},
-  {khoa:"68",lop:"AI68A",gv:"TS. Nguyễn Văn Hậu",ma:"LLNL1106(126)_24",ten:"Kinh tế chính trị Mác - Lê Nin",tin:2,siso:35,tiet:"3,4",thu:6,phong:"A2-810",bd:"09/11/2026",bomon:"K.LLCT",lienhe:"0868169668",combined:false,combinedWith:[]},
-  {khoa:"68",lop:"AI68A",gv:"Lương Lê Ngọc Hải",ma:"GDTC1101(126)_12",ten:"Giáo dục thể chất",tin:2,siso:35,tiet:"Ca 2",thu:2,phong:"Sân thể dục",bd:"09/07/2026",bomon:"Bộ môn GDTC",lienhe:"0983361412",combined:false,combinedWith:[]},
-  {khoa:"68",lop:"AI68B",gv:"TS. Vũ Huấn",ma:"EP16.TOCB1101(126)_02",ten:"Đại số tuyến tính",tin:3,siso:35,tiet:"3,4",thu:5,phong:"A2-703",bd:"09/10/2026",bomon:"K.KHDL&TTNT",lienhe:null,combined:false,combinedWith:[]},
-  {khoa:"68",lop:"AI68B",gv:"PGS.TS. Nguyễn Trung Thành",ma:"EP16.TOCB1113(126)_02",ten:"Giải tích",tin:3,siso:35,tiet:"5,6",thu:3,phong:"A2-203",bd:"09/08/2026",bomon:"K.KHDL&TTNT",lienhe:null,combined:false,combinedWith:[]},
-  {khoa:"68",lop:"AI68B",gv:"ThS. Lê Duy Khánh",ma:"EP16.CNTT1116(126)_02",ten:"Nhập môn Công nghệ thông tin",tin:3,siso:35,tiet:"5,6",thu:2,phong:"A2-706",bd:"09/07/2026",bomon:"K.KHDL&TTNT",lienhe:null,combined:false,combinedWith:[]},
-  {khoa:"68",lop:"AI68B",gv:"TS. Lê Thị Hoa",ma:"LLNL1105(126)_15",ten:"Triết học Mác - Lênin",tin:3,siso:35,tiet:"5,6",thu:5,phong:"A2-203",bd:"09/10/2026",bomon:"K.LLCT",lienhe:"0916447919",combined:false,combinedWith:[]},
-  {khoa:"68",lop:"AI68B",gv:"TS. Nguyễn Thị Hào",ma:"LLNL1106(126)_25",ten:"Kinh tế chính trị Mác - Lê Nin",tin:2,siso:35,tiet:"7,8",thu:2,phong:"A2-806",bd:"09/07/2026",bomon:"K.LLCT",lienhe:"0912325335",combined:false,combinedWith:[]},
-  {khoa:"68",lop:"AI68B",gv:"Vũ Sơn Tùng",ma:"GDTC1101(126)_13",ten:"Giáo dục thể chất",tin:2,siso:35,tiet:"Ca 3",thu:4,phong:"Sân thể dục",bd:"09/09/2026",bomon:"Bộ môn GDTC",lienhe:"0853188536",combined:false,combinedWith:[]}
+  {"khoa": "66", "lop": "DS66A", "gv": "Nguyễn Trọng Nghĩa", "ma": "EP15.TOKT11122(226)_01", "ten": "Phân tích dữ liệu chuỗi thời gian và dự báo", "tin": 3, "siso": 42, "tiet": "3,4", "thu": 2, "phong": "A2-106", "phongNote": null, "bd": "21/12/2026", "kt": "26/04/2027", "bomon": "K.KHDL&TTNT", "lienhe": null, "combined": false, "combinedWith": []},
+  {"khoa": "66", "lop": "DS66A", "gv": "Lương Văn Thiện", "ma": "EP15.TOKT11114(226)_01", "ten": "Khai phá dữ liệu", "tin": 3, "siso": 42, "tiet": "5,6", "thu": 2, "phong": "A2-802", "phongNote": null, "bd": "21/12/2026", "kt": "26/04/2027", "bomon": "K.KHDL&TTNT", "lienhe": null, "combined": false, "combinedWith": []},
+  {"khoa": "66", "lop": "DS66A", "gv": "Lê Thị Hồng Thuận", "ma": "LLNL1107(226)_03", "ten": "Chủ nghĩa xã hội khoa học", "tin": 2, "siso": 42, "tiet": "3,4", "thu": 3, "phong": "A2-207", "phongNote": "Tuần 31: A2-813", "bd": "22/12/2026", "kt": "27/04/2027", "bomon": "K.LLCT", "lienhe": null, "combined": false, "combinedWith": []},
+  {"khoa": "66", "lop": "DS66A", "gv": "Nguyễn Trí Thành", "ma": "EP15.TOKT11136(226)_01", "ten": "Kho dữ liệu", "tin": 3, "siso": null, "tiet": "7,8", "thu": 3, "phong": "A2-202", "phongNote": null, "bd": "22/12/2026", "kt": "27/04/2027", "bomon": "K.KHDL&TTNT", "lienhe": null, "combined": true, "combinedWith": ["DS66B"]},
+  {"khoa": "66", "lop": "DS66A", "gv": "Ngô Thái Hòa", "ma": "EP16.TOKT11130(226)_01", "ten": "Trực quan hóa dữ liệu", "tin": 3, "siso": 42, "tiet": "5,6", "thu": 4, "phong": "A2-1007", "phongNote": null, "bd": "23/12/2026", "kt": "28/04/2027", "bomon": "K.KHDL&TTNT", "lienhe": null, "combined": false, "combinedWith": []},
+  {"khoa": "66", "lop": "DS66A", "gv": "Nguyễn Thị Kim Ngân", "ma": "EP16.TOKT11118(226)_01", "ten": "Mạng nơ-ron học sâu", "tin": 3, "siso": 42, "tiet": "1,2", "thu": 5, "phong": "A2-712", "phongNote": null, "bd": "24/12/2026", "kt": "29/04/2027", "bomon": "K.KHDL&TTNT", "lienhe": null, "combined": false, "combinedWith": []},
+  {"khoa": "66", "lop": "DS66A", "gv": "Phạm Đức Chung", "ma": "EP16.LUCS1129(226)_01", "ten": "Pháp luật đại cương", "tin": 3, "siso": 42, "tiet": "3,4", "thu": 5, "phong": "D-401", "phongNote": null, "bd": "24/12/2026", "kt": "29/04/2027", "bomon": "K.LLCT", "lienhe": null, "combined": false, "combinedWith": []},
+  {"khoa": "66", "lop": "DS66B", "gv": "Nguyễn Trọng Nghĩa", "ma": "EP15.TOKT11122(226)_02", "ten": "Phân tích dữ liệu chuỗi thời gian và dự báo", "tin": 3, "siso": 42, "tiet": "5,6", "thu": 2, "phong": "A2-409", "phongNote": null, "bd": "21/12/2026", "kt": "26/04/2027", "bomon": "K.KHDL&TTNT", "lienhe": null, "combined": false, "combinedWith": []},
+  {"khoa": "66", "lop": "DS66B", "gv": "Lương Văn Thiện", "ma": "EP15.TOKT11114(226)_02", "ten": "Khai phá dữ liệu", "tin": 3, "siso": 42, "tiet": "7,8", "thu": 2, "phong": "A2-404", "phongNote": null, "bd": "21/12/2026", "kt": "26/04/2027", "bomon": "K.KHDL&TTNT", "lienhe": null, "combined": false, "combinedWith": []},
+  {"khoa": "66", "lop": "DS66B", "gv": "Phạm Đức Chung", "ma": "EP16.LUCS1129(226)_02", "ten": "Pháp luật đại cương", "tin": 3, "siso": 42, "tiet": "3,4", "thu": 3, "phong": "A2-706", "phongNote": "Tuần 31: A2-812", "bd": "22/12/2026", "kt": "27/04/2027", "bomon": "K.LLCT", "lienhe": null, "combined": false, "combinedWith": []},
+  {"khoa": "66", "lop": "DS66B", "gv": "Nguyễn Trí Thành", "ma": "EP15.TOKT11136(226)_01", "ten": "Kho dữ liệu", "tin": 3, "siso": null, "tiet": "7,8", "thu": 3, "phong": "A2-202", "phongNote": null, "bd": "22/12/2026", "kt": "27/04/2027", "bomon": "K.KHDL&TTNT", "lienhe": null, "combined": true, "combinedWith": ["DS66A"]},
+  {"khoa": "66", "lop": "DS66B", "gv": "Nguyễn Thị Kim Ngân", "ma": "EP16.TOKT11118(226)_02", "ten": "Mạng nơ-ron học sâu", "tin": 3, "siso": 42, "tiet": "1,2", "thu": 4, "phong": "A2-706", "phongNote": null, "bd": "23/12/2026", "kt": "28/04/2027", "bomon": "K.KHDL&TTNT", "lienhe": null, "combined": false, "combinedWith": []},
+  {"khoa": "66", "lop": "DS66B", "gv": "Ngô Thái Hòa", "ma": "EP16.TOKT11130(226)_02", "ten": "Trực quan hóa dữ liệu", "tin": 3, "siso": 42, "tiet": "3,4", "thu": 4, "phong": "A2-706", "phongNote": "Tuần 31: A2-813", "bd": "23/12/2026", "kt": "28/04/2027", "bomon": "K.KHDL&TTNT", "lienhe": null, "combined": false, "combinedWith": []},
+  {"khoa": "66", "lop": "DS66B", "gv": "Nguyễn Thị Thắm", "ma": "LLNL1107(226)_04", "ten": "Chủ nghĩa xã hội khoa học", "tin": 2, "siso": 42, "tiet": "3,4", "thu": 5, "phong": "B-104", "phongNote": null, "bd": "24/12/2026", "kt": "29/04/2027", "bomon": "K.LLCT", "lienhe": null, "combined": false, "combinedWith": []},
+  {"khoa": "66", "lop": "AI66A", "gv": "Lương Văn Thiện", "ma": "EP16.TOKT11129(226)_01", "ten": "Trí tuệ nhân tạo trong du lịch và giải trí", "tin": 3, "siso": 37, "tiet": "5,6", "thu": 6, "phong": "A2-409", "phongNote": null, "bd": "25/12/2026", "kt": "23/04/2027", "bomon": "K.KHDL&TTNT", "lienhe": null, "combined": false, "combinedWith": []},
+  {"khoa": "66", "lop": "AI66A", "gv": "Vũ Huấn", "ma": "EP16.TOKT11132(226)_01", "ten": "Xử lý ngôn ngữ tự nhiên", "tin": 3, "siso": 37, "tiet": "7,8", "thu": 6, "phong": "A2-305", "phongNote": null, "bd": "25/12/2026", "kt": "23/04/2027", "bomon": "K.KHDL&TTNT", "lienhe": null, "combined": false, "combinedWith": []},
+  {"khoa": "66", "lop": "AI66A", "gv": null, "ma": "EP16.TOKT11109(226)_01", "ten": "Chuyên đề thực tế - Trí tuệ nhân tạo", "tin": 4, "siso": 37, "tiet": "5,6,7,8", "thu": 7, "phong": "A2-810", "phongNote": null, "bd": "26/12/2026", "kt": "24/04/2027", "bomon": "K.KHDL&TTNT", "lienhe": null, "combined": false, "combinedWith": []},
+  {"khoa": "66", "lop": "AI66B", "gv": "Vũ Huấn", "ma": "EP16.TOKT11132(226)_02", "ten": "Xử lý ngôn ngữ tự nhiên", "tin": 3, "siso": 33, "tiet": "5,6", "thu": 6, "phong": "A2-705", "phongNote": null, "bd": "25/12/2026", "kt": "23/04/2027", "bomon": "K.KHDL&TTNT", "lienhe": null, "combined": false, "combinedWith": []},
+  {"khoa": "66", "lop": "AI66B", "gv": "Lương Văn Thiện", "ma": "EP16.TOKT11129(226)_02", "ten": "Trí tuệ nhân tạo trong du lịch và giải trí", "tin": 3, "siso": 33, "tiet": "7,8", "thu": 6, "phong": "A2-806", "phongNote": null, "bd": "25/12/2026", "kt": "23/04/2027", "bomon": "K.KHDL&TTNT", "lienhe": null, "combined": false, "combinedWith": []},
+  {"khoa": "66", "lop": "AI66B", "gv": null, "ma": "EP16.TOKT11109(226)_02", "ten": "Chuyên đề thực tế - Trí tuệ nhân tạo", "tin": 4, "siso": 33, "tiet": "5,6,7,8", "thu": 7, "phong": "A2-204", "phongNote": null, "bd": "26/12/2026", "kt": "24/04/2027", "bomon": "K.KHDL&TTNT", "lienhe": null, "combined": false, "combinedWith": []},
+  {"khoa": "67", "lop": "DS67A", "gv": "Nguyễn Trung Thành", "ma": "EP15.TOKT11125(226)_01", "ten": "Toán cho Khoa học dữ liệu và Trí tuệ nhân tạo", "tin": 3, "siso": 34, "tiet": "3,4", "thu": 3, "phong": "A2-707", "phongNote": null, "bd": "22/12/2026", "kt": "27/04/2027", "bomon": "K.KHDL&TTNT", "lienhe": null, "combined": false, "combinedWith": []},
+  {"khoa": "67", "lop": "DS67A", "gv": "Trần Quang Toàn", "ma": "EP15.CNTT1167(226)_01", "ten": "Điện toán đám mây", "tin": 3, "siso": 34, "tiet": "5,6", "thu": 3, "phong": "A2-705", "phongNote": null, "bd": "22/12/2026", "kt": "27/04/2027", "bomon": "K.KHDL&TTNT", "lienhe": null, "combined": false, "combinedWith": []},
+  {"khoa": "67", "lop": "DS67A", "gv": "Lê Vân Chi", "ma": "EP15.NHLT1107(226)_01", "ten": "Lý thuyết tài chính tiền tệ", "tin": 3, "siso": null, "tiet": "5,6", "thu": 5, "phong": "A2-410", "phongNote": null, "bd": "24/12/2026", "kt": "29/04/2027", "bomon": "V. Ngân hàng - TC", "lienhe": null, "combined": true, "combinedWith": ["DS67B", "DS67C"]},
+  {"khoa": "67", "lop": "DS67A", "gv": "Lê Mai Trang", "ma": "EP15.TMQT1125(226)_01", "ten": "Thương mại điện tử", "tin": 3, "siso": null, "tiet": "5,6", "thu": 5, "phong": "A2-406", "phongNote": null, "bd": "24/12/2026", "kt": "29/04/2027", "bomon": "Viện TM&KTQT", "lienhe": null, "combined": true, "combinedWith": ["DS67B", "DS67C"]},
+  {"khoa": "67", "lop": "DS67A", "gv": "Lê Vân Chi", "ma": "EP15.NHLT1107(226)_02", "ten": "Lý thuyết tài chính tiền tệ", "tin": 3, "siso": null, "tiet": "7,8", "thu": 5, "phong": "A2-211", "phongNote": null, "bd": "24/12/2026", "kt": "29/04/2027", "bomon": "V. Ngân hàng - TC", "lienhe": null, "combined": true, "combinedWith": ["DS67B", "DS67C"]},
+  {"khoa": "67", "lop": "DS67A", "gv": "Phạm Thị Thanh Thủy", "ma": "EP15.TOKT11101(226)_01", "ten": "An toàn thông tin", "tin": 3, "siso": 34, "tiet": "3,4", "thu": 6, "phong": "A2-703", "phongNote": null, "bd": "25/12/2026", "kt": "23/04/2027", "bomon": "K.KHDL&TTNT", "lienhe": null, "combined": false, "combinedWith": []},
+  {"khoa": "67", "lop": "DS67A", "gv": "Trần Hùng", "ma": "EP15.TOKT11120(226)_01", "ten": "Nhập môn cơ sở dữ liệu", "tin": 3, "siso": 34, "tiet": "5,6", "thu": 6, "phong": "A2-806", "phongNote": null, "bd": "25/12/2026", "kt": "23/04/2027", "bomon": "K.KHDL&TTNT", "lienhe": null, "combined": false, "combinedWith": []},
+  {"khoa": "67", "lop": "DS67B", "gv": "Trần Quang Toàn", "ma": "EP15.CNTT1167(226)_02", "ten": "Điện toán đám mây", "tin": 3, "siso": 33, "tiet": "3,4", "thu": 4, "phong": "A2-106", "phongNote": null, "bd": "23/12/2026", "kt": "28/04/2027", "bomon": "K.KHDL&TTNT", "lienhe": null, "combined": false, "combinedWith": []},
+  {"khoa": "67", "lop": "DS67B", "gv": "Nguyễn Trung Thành", "ma": "EP15.TOKT11125(226)_02", "ten": "Toán cho Khoa học dữ liệu và Trí tuệ nhân tạo", "tin": 3, "siso": 33, "tiet": "3,4", "thu": 5, "phong": "A2-712", "phongNote": "Tuần 31: A2-205", "bd": "24/12/2026", "kt": "29/04/2027", "bomon": "K.KHDL&TTNT", "lienhe": null, "combined": false, "combinedWith": []},
+  {"khoa": "67", "lop": "DS67B", "gv": "Lê Vân Chi", "ma": "EP15.NHLT1107(226)_01", "ten": "Lý thuyết tài chính tiền tệ", "tin": 3, "siso": null, "tiet": "5,6", "thu": 5, "phong": "A2-410", "phongNote": null, "bd": "24/12/2026", "kt": "29/04/2027", "bomon": "V. Ngân hàng - TC", "lienhe": null, "combined": true, "combinedWith": ["DS67A", "DS67C"]},
+  {"khoa": "67", "lop": "DS67B", "gv": "Lê Mai Trang", "ma": "EP15.TMQT1125(226)_01", "ten": "Thương mại điện tử", "tin": 3, "siso": null, "tiet": "5,6", "thu": 5, "phong": "A2-406", "phongNote": null, "bd": "24/12/2026", "kt": "29/04/2027", "bomon": "Viện TM&KTQT", "lienhe": null, "combined": true, "combinedWith": ["DS67A", "DS67C"]},
+  {"khoa": "67", "lop": "DS67B", "gv": "Lê Vân Chi", "ma": "EP15.NHLT1107(226)_02", "ten": "Lý thuyết tài chính tiền tệ", "tin": 3, "siso": null, "tiet": "7,8", "thu": 5, "phong": "A2-211", "phongNote": null, "bd": "24/12/2026", "kt": "29/04/2027", "bomon": "V. Ngân hàng - TC", "lienhe": null, "combined": true, "combinedWith": ["DS67A", "DS67C"]},
+  {"khoa": "67", "lop": "DS67B", "gv": "Phạm Thị Thanh Thủy", "ma": "EP15.TOKT11101(226)_02", "ten": "An toàn thông tin", "tin": 3, "siso": 33, "tiet": "5,6", "thu": 6, "phong": "A2-205", "phongNote": null, "bd": "25/12/2026", "kt": "23/04/2027", "bomon": "K.KHDL&TTNT", "lienhe": null, "combined": false, "combinedWith": []},
+  {"khoa": "67", "lop": "DS67B", "gv": "Trần Hùng", "ma": "EP15.TOKT11120(226)_02", "ten": "Nhập môn cơ sở dữ liệu", "tin": 3, "siso": 33, "tiet": "7,8", "thu": 6, "phong": "A2-206", "phongNote": null, "bd": "25/12/2026", "kt": "23/04/2027", "bomon": "K.KHDL&TTNT", "lienhe": null, "combined": false, "combinedWith": []},
+  {"khoa": "67", "lop": "DS67C", "gv": "Nguyễn Trung Thành", "ma": "EP15.TOKT11125(226)_03", "ten": "Toán cho Khoa học dữ liệu và Trí tuệ nhân tạo", "tin": 3, "siso": 31, "tiet": "3,4", "thu": 4, "phong": "A2-707", "phongNote": "Tuần 31: A2-901", "bd": "23/12/2026", "kt": "28/04/2027", "bomon": "K.KHDL&TTNT", "lienhe": null, "combined": false, "combinedWith": []},
+  {"khoa": "67", "lop": "DS67C", "gv": "Trần Hùng", "ma": "EP15.TOKT11120(226)_03", "ten": "Nhập môn cơ sở dữ liệu", "tin": 3, "siso": 31, "tiet": "5,6", "thu": 4, "phong": "A2-209", "phongNote": null, "bd": "23/12/2026", "kt": "28/04/2027", "bomon": "K.KHDL&TTNT", "lienhe": null, "combined": false, "combinedWith": []},
+  {"khoa": "67", "lop": "DS67C", "gv": "Lê Vân Chi", "ma": "EP15.NHLT1107(226)_01", "ten": "Lý thuyết tài chính tiền tệ", "tin": 3, "siso": null, "tiet": "5,6", "thu": 5, "phong": "A2-410", "phongNote": null, "bd": "24/12/2026", "kt": "29/04/2027", "bomon": "V. Ngân hàng - TC", "lienhe": null, "combined": true, "combinedWith": ["DS67A", "DS67B"]},
+  {"khoa": "67", "lop": "DS67C", "gv": "Lê Mai Trang", "ma": "EP15.TMQT1125(226)_01", "ten": "Thương mại điện tử", "tin": 3, "siso": null, "tiet": "5,6", "thu": 5, "phong": "A2-406", "phongNote": null, "bd": "24/12/2026", "kt": "29/04/2027", "bomon": "Viện TM&KTQT", "lienhe": null, "combined": true, "combinedWith": ["DS67A", "DS67B"]},
+  {"khoa": "67", "lop": "DS67C", "gv": "Lê Vân Chi", "ma": "EP15.NHLT1107(226)_02", "ten": "Lý thuyết tài chính tiền tệ", "tin": 3, "siso": null, "tiet": "7,8", "thu": 5, "phong": "A2-211", "phongNote": null, "bd": "24/12/2026", "kt": "29/04/2027", "bomon": "V. Ngân hàng - TC", "lienhe": null, "combined": true, "combinedWith": ["DS67A", "DS67B"]},
+  {"khoa": "67", "lop": "DS67C", "gv": "Lê Duy Khánh", "ma": "EP15.CNTT1167(226)_03", "ten": "Điện toán đám mây", "tin": 3, "siso": 31, "tiet": "5,6", "thu": 6, "phong": "A2-212", "phongNote": null, "bd": "25/12/2026", "kt": "23/04/2027", "bomon": "K.KHDL&TTNT", "lienhe": null, "combined": false, "combinedWith": []},
+  {"khoa": "67", "lop": "DS67C", "gv": "Phạm Thị Thanh Thủy", "ma": "EP15.TOKT11101(226)_03", "ten": "An toàn thông tin", "tin": 3, "siso": 31, "tiet": "7,8", "thu": 6, "phong": "A2-209", "phongNote": null, "bd": "25/12/2026", "kt": "23/04/2027", "bomon": "K.KHDL&TTNT", "lienhe": null, "combined": false, "combinedWith": []},
+  {"khoa": "67", "lop": "AI67A", "gv": "Trần Quang Toàn", "ma": "EP16.TOKT11107(226)_01", "ten": "Cơ sở dữ liệu nâng cao", "tin": 3, "siso": 32, "tiet": "3,4", "thu": 3, "phong": "A2-208", "phongNote": "Tuần 31: A2-901", "bd": "22/12/2026", "kt": "27/04/2027", "bomon": "K.KHDL&TTNT", "lienhe": null, "combined": false, "combinedWith": []},
+  {"khoa": "67", "lop": "AI67A", "gv": "Phạm Tuấn Anh", "ma": "EP16.TOKT11117(226)_01", "ten": "Lập trình hướng đối tượng với Java", "tin": 3, "siso": 32, "tiet": "5,6", "thu": 3, "phong": "A2-1007", "phongNote": null, "bd": "22/12/2026", "kt": "27/04/2027", "bomon": "K.KHDL&TTNT", "lienhe": null, "combined": false, "combinedWith": []},
+  {"khoa": "67", "lop": "AI67A", "gv": "Nguyễn Trung Thành", "ma": "EP16.TOKT11125(226)_01", "ten": "Toán cho Khoa học dữ liệu và Trí tuệ nhân tạo", "tin": 3, "siso": 32, "tiet": "5,6", "thu": 4, "phong": "A2-702", "phongNote": null, "bd": "23/12/2026", "kt": "28/04/2027", "bomon": "K.KHDL&TTNT", "lienhe": null, "combined": false, "combinedWith": []},
+  {"khoa": "67", "lop": "AI67A", "gv": "Trần Hùng", "ma": "EP16.TOKT11122(226)_01", "ten": "Phân tích dữ liệu chuỗi thời gian và dự báo", "tin": 3, "siso": 32, "tiet": "7,8", "thu": 4, "phong": "A2-202", "phongNote": null, "bd": "23/12/2026", "kt": "28/04/2027", "bomon": "K.KHDL&TTNT", "lienhe": null, "combined": false, "combinedWith": []},
+  {"khoa": "67", "lop": "AI67A", "gv": "Nguyễn Thị Kim Ngân", "ma": "EP16.TOKT11113(226)_01", "ten": "Học thống kê", "tin": 3, "siso": 32, "tiet": "3,4", "thu": 6, "phong": "A2-106", "phongNote": null, "bd": "25/12/2026", "kt": "23/04/2027", "bomon": "K.KHDL&TTNT", "lienhe": null, "combined": false, "combinedWith": []},
+  {"khoa": "67", "lop": "AI67A", "gv": "Trần Đức Minh", "ma": "EP16.TOKT11106(226)_01", "ten": "Công nghệ mạng và truyền thông", "tin": 3, "siso": 32, "tiet": "5,6", "thu": 6, "phong": "A2-405", "phongNote": null, "bd": "25/12/2026", "kt": "23/04/2027", "bomon": "K.KHDL&TTNT", "lienhe": null, "combined": false, "combinedWith": []},
+  {"khoa": "67", "lop": "AI67B", "gv": "Trịnh Văn Chiến", "ma": "EP16.TOKT11106(226)_02", "ten": "Công nghệ mạng và truyền thông", "tin": 3, "siso": 29, "tiet": "5,6", "thu": 3, "phong": "A2-1009", "phongNote": null, "bd": "22/12/2026", "kt": "27/04/2027", "bomon": "K.KHDL&TTNT", "lienhe": null, "combined": false, "combinedWith": []},
+  {"khoa": "67", "lop": "AI67B", "gv": "Nguyễn Thị Kim Ngân", "ma": "EP16.TOKT11113(226)_02", "ten": "Học thống kê", "tin": 3, "siso": 29, "tiet": "3,4", "thu": 4, "phong": "A2-204", "phongNote": "Tuần 31–32: A2-205", "bd": "23/12/2026", "kt": "28/04/2027", "bomon": "K.KHDL&TTNT", "lienhe": null, "combined": false, "combinedWith": []},
+  {"khoa": "67", "lop": "AI67B", "gv": "Đàm Tiến Thành", "ma": "EP16.TOKT11117(226)_02", "ten": "Lập trình hướng đối tượng với Java", "tin": 3, "siso": 29, "tiet": "5,6", "thu": 4, "phong": "A2-707", "phongNote": null, "bd": "23/12/2026", "kt": "28/04/2027", "bomon": "K.KHDL&TTNT", "lienhe": null, "combined": false, "combinedWith": []},
+  {"khoa": "67", "lop": "AI67B", "gv": "Lê Duy Khánh", "ma": "EP16.TOKT11107(226)_02", "ten": "Cơ sở dữ liệu nâng cao", "tin": 3, "siso": 29, "tiet": "3,4", "thu": 5, "phong": "A2-703", "phongNote": "Tuần 31: A2-104", "bd": "24/12/2026", "kt": "29/04/2027", "bomon": "K.KHDL&TTNT", "lienhe": null, "combined": false, "combinedWith": []},
+  {"khoa": "67", "lop": "AI67B", "gv": "Nguyễn Trung Thành", "ma": "EP16.TOKT11125(226)_02", "ten": "Toán cho Khoa học dữ liệu và Trí tuệ nhân tạo", "tin": 3, "siso": 29, "tiet": "5,6", "thu": 5, "phong": "A2-407", "phongNote": null, "bd": "24/12/2026", "kt": "29/04/2027", "bomon": "K.KHDL&TTNT", "lienhe": null, "combined": false, "combinedWith": []},
+  {"khoa": "67", "lop": "AI67B", "gv": "Nguyễn Trọng Nghĩa", "ma": "EP16.TOKT11122(226)_02", "ten": "Phân tích dữ liệu chuỗi thời gian và dự báo", "tin": 3, "siso": 29, "tiet": "5,6", "thu": 6, "phong": "A2-404", "phongNote": null, "bd": "25/12/2026", "kt": "23/04/2027", "bomon": "K.KHDL&TTNT", "lienhe": null, "combined": false, "combinedWith": []},
+  {"khoa": "67", "lop": "AI67C", "gv": "Nguyễn Trọng Nghĩa", "ma": "EP16.TOKT11122(226)_03", "ten": "Phân tích dữ liệu chuỗi thời gian và dự báo", "tin": 3, "siso": 26, "tiet": "3,4", "thu": 3, "phong": "A2-209", "phongNote": "Tuần 31: A2-205", "bd": "22/12/2026", "kt": "27/04/2027", "bomon": "K.KHDL&TTNT", "lienhe": null, "combined": false, "combinedWith": []},
+  {"khoa": "67", "lop": "AI67C", "gv": "Nguyễn Trung Thành", "ma": "EP16.TOKT11125(226)_03", "ten": "Toán cho Khoa học dữ liệu và Trí tuệ nhân tạo", "tin": 3, "siso": 26, "tiet": "5,6", "thu": 3, "phong": "A2-106", "phongNote": null, "bd": "22/12/2026", "kt": "27/04/2027", "bomon": "K.KHDL&TTNT", "lienhe": null, "combined": false, "combinedWith": []},
+  {"khoa": "67", "lop": "AI67C", "gv": "Lê Duy Khánh", "ma": "EP16.TOKT11107(226)_03", "ten": "Cơ sở dữ liệu nâng cao", "tin": 3, "siso": 26, "tiet": "3,4", "thu": 4, "phong": "A2-702", "phongNote": "Tuần 31–33: A2-812", "bd": "23/12/2026", "kt": "28/04/2027", "bomon": "K.KHDL&TTNT", "lienhe": null, "combined": false, "combinedWith": []},
+  {"khoa": "67", "lop": "AI67C", "gv": "Phạm Tuấn Anh", "ma": "EP16.TOKT11117(226)_03", "ten": "Lập trình hướng đối tượng với Java", "tin": 3, "siso": 26, "tiet": "5,6", "thu": 4, "phong": "A2-705", "phongNote": null, "bd": "23/12/2026", "kt": "28/04/2027", "bomon": "K.KHDL&TTNT", "lienhe": null, "combined": false, "combinedWith": []},
+  {"khoa": "67", "lop": "AI67C", "gv": "Nguyễn Thị Kim Ngân", "ma": "EP16.TOKT11113(226)_03", "ten": "Học thống kê", "tin": 3, "siso": 26, "tiet": "1,2", "thu": 6, "phong": "A2-404", "phongNote": null, "bd": "25/12/2026", "kt": "23/04/2027", "bomon": "K.KHDL&TTNT", "lienhe": null, "combined": false, "combinedWith": []},
+  {"khoa": "67", "lop": "AI67C", "gv": "Trần Đức Minh", "ma": "EP16.TOKT11106(226)_03", "ten": "Công nghệ mạng và truyền thông", "tin": 3, "siso": 26, "tiet": "3,4", "thu": 6, "phong": "A2-516", "phongNote": null, "bd": "25/12/2026", "kt": "23/04/2027", "bomon": "K.KHDL&TTNT", "lienhe": null, "combined": false, "combinedWith": []}
 ];
 
 const DAYS = [2,3,4,5,6,7];
@@ -689,14 +628,22 @@ const BLOCKS = [
   {key:'7,8',label:'Tiết 7–8',section:'Chiều'}
 ];
 
-let currentKhoa = '68';
+let currentKhoa = '66';
 let mode = 'class';       // 'class' | 'all' | 'gv'
-let currentClass = 'DS68A';
+let currentClass = 'DS66A';
 let currentGV = null;
 
-function scheduled(list){ return list.filter(s=> s.tiet && BLOCKS.some(b=>b.key===s.tiet)); }
+// blocks a session covers: "3,4" -> [3,4]; "5,6,7,8" -> [5,6] + [7,8]
+function blocksOf(s){
+  if(!s.tiet) return [];
+  const t = s.tiet.split(',');
+  const hit = BLOCKS.filter(b=> b.key.split(',').every(x=>t.includes(x)));
+  return hit.reduce((n,b)=>n+b.key.split(',').length,0)===t.length ? hit.map(b=>b.key) : [];
+}
+function isGrid(s){ return blocksOf(s).length>0; }
+function scheduled(list){ return list.filter(isGrid); }
 function unscheduled(list){ return list.filter(s=> !s.tiet); }
-function nonGridSessions(list){ return list.filter(s=> s.tiet && !BLOCKS.some(b=>b.key===s.tiet)); }
+function nonGridSessions(list){ return list.filter(s=> s.tiet && !isGrid(s)); }
 function classesOfKhoa(khoa){
   let out = [];
   GROUPS_BY_KHOA[khoa].forEach(g=> out = out.concat(g.classes));
@@ -815,6 +762,7 @@ function chipHTML(s, showClass){
       ${showClass?`<div class="lop-tag">${s.lop}</div>`:''}
       <b>${s.ten}</b>
       <div class="sub">${[s.gv,s.phong].filter(Boolean).join(' · ')}</div>
+      ${s.phongNote?`<div class="sub">${s.phongNote}</div>`:''}
       ${s.combined?`<div class="ghep">Ghép cùng ${s.combinedWith.join(', ')}</div>`:''}
     </div>`;
 }
@@ -849,10 +797,10 @@ function renderGrid(){
   const banner = document.getElementById('conflictBanner');
   if(mode==='gv' && currentGV){
     const bySlot = {};
-    sched.forEach(s=>{
-      const k = s.thu+'|'+s.tiet;
+    sched.forEach(s=> blocksOf(s).forEach(key=>{
+      const k = s.thu+'|'+key;
       (bySlot[k] = bySlot[k]||[]).push(s);
-    });
+    }));
     const conflicts = Object.entries(bySlot).filter(([k,v])=>v.length>1);
     banner.innerHTML = conflicts.length
       ? conflicts.map(([k,v])=>{
@@ -871,7 +819,7 @@ function renderGrid(){
   BLOCKS.forEach(b=>{
     html += `<div class="period-cell">${b.label}<span class="section-tag">${b.section}</span></div>`;
     DAYS.forEach(d=>{
-      const here = sched.filter(s=>s.thu===d && s.tiet===b.key);
+      const here = sched.filter(s=>s.thu===d && blocksOf(s).includes(b.key));
       html += `<div class="slot ${d===TODAY?'today':''}">${here.map(s=>chipHTML(s, showClass)).join('')}</div>`;
     });
   });
@@ -934,9 +882,9 @@ function renderList(){
       <td class="code">${s.ma}</td>
       <td class="credit">${s.tin ?? '—'}</td>
       <td>${s.gv ?? '—'}${s.lienhe?`<br><span class="ghep-note">Liên hệ: ${s.lienhe}</span>`:''}</td>
-      <td class="code">${s.tiet ? (BLOCKS.some(b=>b.key===s.tiet) ? DAY_LABEL[s.thu]+', tiết '+s.tiet : DAY_LABEL[s.thu]+', '+s.tiet) : 'Chưa xếp'}</td>
-      <td class="code">${s.phong ?? '—'}</td>
-      <td class="code">${s.bd ?? '—'}</td>
+      <td class="code">${s.tiet ? (isGrid(s) ? DAY_LABEL[s.thu]+', tiết '+s.tiet : DAY_LABEL[s.thu]+', '+s.tiet) : 'Chưa xếp'}</td>
+      <td class="code">${s.phong ?? '—'}${s.phongNote?`<br><span class="ghep-note">${s.phongNote}</span>`:''}</td>
+      <td class="code">${s.bd ?? '—'}${s.kt?`<br>– ${s.kt}`:''}</td>
       <td>${s.bomon ?? '—'}</td>
     </tr>`).join('');
 }
